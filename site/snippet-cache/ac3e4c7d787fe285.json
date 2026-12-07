@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0762]: unterminated character literal\n --> src/main.rs:2:24\n  |\n2 |     println!('Xin chào!');\n  |                        ^^^\n  |\nhelp: if you meant to write a string literal, use double quotes\n  |\n2 -     println!('Xin chào!');\n2 +     println!(\"Xin chào!\");\n  |\n\nFor more information about this error, try `rustc --explain E0762`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

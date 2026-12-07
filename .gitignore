@@ -6,3 +6,8 @@
 # Claude Code – cấu hình cá nhân
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Website (Astro)
+node_modules/
+site/dist/
+site/.astro/

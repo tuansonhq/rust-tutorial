@@ -1,0 +1,84 @@
+---
+// Cột trái: cây khoá học + tiến độ (đọc từ localStorage).
+import { CHAPTERS, TOTAL_LESSONS } from '@/data/curriculum';
+import { lessonByNumber } from '@/lessons';
+
+interface Props {
+  current?: number;
+}
+const { current } = Astro.props;
+---
+
+<aside class="rail" aria-label="Khoá học">
+  <div class="rail__head">
+    <span class="rail__title">Khoá học</span>
+    <span class="rail__count">{TOTAL_LESSONS} bài</span>
+  </div>
+  <nav class="rail__tree">
+    {
+      CHAPTERS.map((ch) => {
+        const open = current ? ch.lessons.some((l) => l.number === current) : ch.number === 1;
+        return (
+          <details class="rail__chapter" open={open}>
+            <summary>
+              <span class="rail__chapter-num">{ch.badge ?? String(ch.number).padStart(2, '0')}</span>
+              <span class="rail__chapter-title">{ch.title}</span>
+              <span class="rail__chapter-done" data-chapter-progress={ch.lessons.map((l) => l.number).join(',')}>
+                0/{ch.lessons.length}
+              </span>
+            </summary>
+            <ul>
+              {ch.lessons.map((l) => {
+                const lesson = lessonByNumber.get(l.number);
+                const cls = ['rail__lesson', { 'is-current': l.number === current, 'is-soon': !lesson }];
+                return (
+                  <li>
+                    {lesson ? (
+                      <a class:list={cls} href={`/bai/${lesson.slug}/`} data-lesson={lesson.slug} data-number={l.number}>
+                        <span class="rail__dot" />
+                        {l.title}
+                      </a>
+                    ) : (
+                      <span class:list={cls} title="Sắp có">
+                        <span class="rail__dot" />
+                        {l.title}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        );
+      })
+    }
+  </nav>
+  <div class="rail__progress">
+    <span>Tiến độ</span>
+    <span class="rail__bar"><span data-progress-bar></span></span>
+    <span data-progress-text>0 / {TOTAL_LESSONS}</span>
+  </div>
+</aside>
+
+<script>
+  import { TOTAL_LESSONS } from '@/data/curriculum';
+  import { readProgress } from '@/scripts/progress';
+
+  const progress = readProgress();
+  const doneSlugs = new Set(Object.entries(progress).filter(([, p]) => p.done).map(([slug]) => slug));
+  const doneNumbers = new Set<number>();
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-lesson]')) {
+    if (doneSlugs.has(a.dataset.lesson!)) {
+      a.classList.add('is-done');
+      doneNumbers.add(Number(a.dataset.number));
+    }
+  }
+  for (const el of document.querySelectorAll<HTMLElement>('[data-chapter-progress]')) {
+    const nums = el.dataset.chapterProgress!.split(',').map(Number);
+    el.textContent = `${nums.filter((n) => doneNumbers.has(n)).length}/${nums.length}`;
+  }
+  const bar = document.querySelector<HTMLElement>('[data-progress-bar]');
+  if (bar) bar.style.width = `${(doneNumbers.size / TOTAL_LESSONS) * 100}%`;
+  const text = document.querySelector('[data-progress-text]');
+  if (text) text.textContent = `${doneNumbers.size} / ${TOTAL_LESSONS}`;
+</script>

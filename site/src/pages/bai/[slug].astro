@@ -1,0 +1,223 @@
+---
+import App from '@/layouts/App.astro';
+import { LESSONS } from '@/lessons';
+import { playSteps } from '@/lessons/play';
+import { KIND_LABEL, PART_LABEL } from '@/lessons/types';
+import { buildSnippets } from '@/lib/build-lesson';
+import { chapterOf } from '@/data/curriculum';
+import { md, esc } from '@/lib/text';
+import { SITE } from '@/site';
+
+export function getStaticPaths() {
+  return LESSONS.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+}
+
+const { lesson } = Astro.props;
+const snippets = await buildSnippets(lesson);
+const chapter = chapterOf(lesson.number)!;
+const indexInChapter = chapter.lessons.findIndex((l) => l.number === lesson.number) + 1;
+const { steps, parts } = playSteps(lesson);
+const total = steps.length;
+const partStart = new Map(parts.map((p) => [p.start, p]));
+const stepCount = (s: (typeof steps)[number]) =>
+  `${s.part === 'learn' ? 'Bước' : PART_LABEL[s.part]} ${s.partIndex} / ${s.partTotal}`;
+const nextLabel = (i: number) => {
+  const n = steps[i + 1];
+  return n.part !== steps[i].part ? `${PART_LABEL[n.part]}: ${n.title}` : n.title;
+};
+const NOTE_LABEL = { notice: 'Để ý', warn: 'Cẩn thận', tip: 'Mẹo' };
+
+// Dữ liệu cho trình chiếu phía trình duyệt
+const payload = {
+  slug: lesson.slug,
+  steps: steps.map((s) => ({ title: s.title, code: s.code, scene: s.scene, part: s.part })),
+  learnCount: lesson.steps.length,
+  snippets: Object.fromEntries(
+    Object.entries(snippets).map(([k, v]) => [k, { code: v.code, stdout: v.stdout, errorLines: v.errorLines, expect: v.expect }]),
+  ),
+};
+---
+
+<App title={`Bài ${lesson.number}: ${lesson.title}`} description={lesson.steps[0].body.join(' ')} current={lesson.number}>
+  <main class="center">
+    <header class="center__head">
+      <h1>{lesson.title}</h1>
+      <div class="center__where">
+        <span class="badge-num">{chapter.badge ?? String(chapter.number).padStart(2, '0')}</span>
+        <span class="center__chapter">{chapter.title}</span>
+        <span class="center__index">Bài {indexInChapter} / {chapter.lessons.length}</span>
+      </div>
+    </header>
+
+    <section class="stage" data-stage aria-label="Diễn hoạt" aria-live="polite"></section>
+
+    <nav class="timeline" aria-label="Các bước trong bài">
+      <div class="timeline__head">
+        <span class="timeline__title">Trong bài này</span>
+        <span class="timeline__keys"><kbd>←</kbd><kbd>→</kbd> chuyển bước</span>
+        <span class="timeline__count" data-step-count>Bước 1 / {total}</span>
+      </div>
+      <div class="timeline__row">
+        <button type="button" class="icon-btn" data-prev aria-label="Bước trước">‹</button>
+        <ol class="timeline__track" data-track>
+          {
+            steps.map((s, i) => (
+              <>
+                {parts.length > 1 && partStart.has(i) && (
+                  <li class="timeline__part">
+                    <button type="button" data-jump={i} title={`Tới phần ${PART_LABEL[s.part]}`}>
+                      {PART_LABEL[s.part]} <small>{partStart.get(i)!.count}</small>
+                    </button>
+                  </li>
+                )}
+              <li data-part={s.part}>
+                <button type="button" class="timeline__step" data-goto={i}>
+                  <span class="timeline__dot">{i + 1}</span>
+                  <span class="timeline__label">{s.title}</span>
+                </button>
+              </li>
+              </>
+            ))
+          }
+        </ol>
+        <button type="button" class="icon-btn" data-next aria-label="Bước sau">›</button>
+      </div>
+    </nav>
+  </main>
+
+  <aside class="side">
+    <div class="card stepcard">
+      {
+        steps.map((s, i) => (
+          <article class="step" data-step={i} data-part={s.part} hidden={i !== 0}>
+            <div class="step__top">
+              <span class="step__count">{stepCount(s)}</span>
+              <span class:list={['kind', `kind--${s.kind}`]}>{KIND_LABEL[s.kind]}</span>
+            </div>
+            <h2 class="step__title">{s.title}</h2>
+            {s.body.map((p) => (
+              <p set:html={md(p)} />
+            ))}
+            {s.facts && (
+              <table class="facts">
+                {s.facts.map(([k, v]) => (
+                  <tr>
+                    <th>{k}</th>
+                    <td>{v}</td>
+                  </tr>
+                ))}
+              </table>
+            )}
+            {s.note && (
+              <div class:list={['note', `note--${s.note.kind}`]}>
+                <div class="note__label">{NOTE_LABEL[s.note.kind]}</div>
+                <div set:html={md(s.note.text)} />
+              </div>
+            )}
+            {(s.scene.type === 'challenge' || s.scene.type === 'quiz') && (
+              <div class="gate" data-gate data-state="locked">
+                <span class="gate__locked">
+                  {s.scene.type === 'quiz' ? (
+                    <>
+                      <b>Chọn một đáp án</b> để đi tiếp.
+                    </>
+                  ) : (
+                    <>
+                      <b>Bước tiếp đang khoá.</b> Chạy code đúng mục tiêu để mở.
+                    </>
+                  )}
+                </span>
+                <span class="gate__open">
+                  {s.scene.type === 'quiz' ? <b>✓ Đã trả lời.</b> : <><b>✓ Đã mở khoá.</b> Làm tốt lắm!</>}
+                </span>
+                <button type="button" class="gate__skip" data-skip>
+                  Bỏ qua
+                </button>
+              </div>
+            )}
+            <div class="step__nav">
+              {i > 0 && (
+                <button type="button" class="btn" data-prev>
+                  ← Quay lại
+                </button>
+              )}
+              {i < total - 1 ? (
+                <button type="button" class="btn btn--primary" data-next>
+                  <span>Tiếp: {nextLabel(i)}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              ) : (
+                <a class="btn btn--primary" href="/">
+                  <span>Xong bài · về khoá học</span>
+                  <span aria-hidden="true">✓</span>
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="card codecard" data-codecard>
+      <div class="card__head">
+        <span class="card__title">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="m8 7-5 5 5 5M16 7l5 5-5 5" /></svg>
+          <span data-code-file>main.rs</span>
+        </span>
+        <button type="button" class="btn btn--sm" data-sandbox-open title="Mở sân chơi để sửa và chạy thử đoạn code này">
+          Thử sửa <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      {
+        Object.entries(snippets).map(([key, sn]) => (
+          <div class="codecard__body" data-code={key} data-file={sn.file} hidden>
+            <Fragment set:html={sn.codeHtml} />
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="side__source">
+      Theo mục <a href={`${SITE.bookBase}${lesson.book}.html`} target="_blank" rel="noopener">{esc(lesson.book)}</a> của The Rust
+      Programming Language.
+    </p>
+  </aside>
+
+  <div class="sandbox" data-sandbox hidden>
+    <div class="sandbox__scrim" data-sandbox-close></div>
+    <section class="sandbox__panel" role="dialog" aria-modal="true" aria-labelledby="sandbox-title">
+      <header class="sandbox__head">
+        <div>
+          <h2 id="sandbox-title">Sân chơi</h2>
+          <p>Sửa thoải mái rồi bấm Chạy. Bài học không bị ảnh hưởng.</p>
+        </div>
+        <button type="button" class="icon-btn" data-sandbox-close aria-label="Đóng sân chơi">✕</button>
+      </header>
+      <div class="ch__box">
+        <div class="ch__bar">
+          <span class="ch__file" data-sandbox-file>main.rs</span>
+          <span class="ch__keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> để chạy · <kbd>Esc</kbd> để đóng</span>
+        </div>
+        <div data-sandbox-editor></div>
+        <div class="ch__tools">
+          <button type="button" class="btn btn--run" data-sandbox-run><span aria-hidden="true">▶</span> Chạy</button>
+          <button type="button" class="btn" data-sandbox-reset>↺ Về code gốc</button>
+          <span class="sandbox__status" data-sandbox-status role="status"></span>
+        </div>
+      </div>
+      <div class="sandbox__result" data-sandbox-result>
+        <p class="sandbox__empty">Kết quả chạy sẽ hiện ở đây. Code chạy thật trên Rust Playground (bản stable, edition 2024).</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="lesson-data" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')} />
+</App>
+
+<script>
+  import { startPlayer, type SnippetData } from '@/scripts/player';
+  import { startSandbox } from '@/scripts/sandbox';
+  startPlayer();
+  const { snippets } = JSON.parse(document.getElementById('lesson-data')!.textContent!) as { snippets: Record<string, SnippetData> };
+  startSandbox(snippets);
+</script>

@@ -1,0 +1,165 @@
+// Kiểu dữ liệu của một bài học dạng trình chiếu từng bước.
+
+export type StepKind =
+  | 'concept'
+  | 'problem'
+  | 'step'
+  | 'result'
+  | 'error'
+  | 'read-error'
+  | 'careful'
+  | 'practice'
+  | 'challenge'
+  | 'recap'
+  | 'pitfall'
+  | 'quiz'
+  | 'exercise';
+
+export const KIND_LABEL: Record<StepKind, string> = {
+  concept: 'Khái niệm',
+  problem: 'Vấn đề',
+  step: 'Từng bước',
+  result: 'Kết quả',
+  error: 'Lỗi',
+  'read-error': 'Đọc lỗi',
+  careful: 'Cẩn thận',
+  practice: 'Trong thực tế',
+  challenge: 'Thử thách',
+  pitfall: 'Bẫy lỗi',
+  quiz: 'Trắc nghiệm',
+  exercise: 'Bài tập',
+  recap: 'Tóm tắt',
+};
+
+/** Các phần của một thông báo lỗi rustc */
+export type ErrorPart = 'title' | 'location' | 'code' | 'caret' | 'note' | 'help' | 'more';
+
+export type PipelineNode = 'source' | 'rustc' | 'binary' | 'terminal';
+export type PipelineLink = 'source-rustc' | 'rustc-binary' | 'binary-terminal';
+
+export type Scene =
+  | {
+      /** main.rs → rustc → file chạy được → terminal */
+      type: 'pipeline';
+      show: PipelineNode[];
+      active?: PipelineNode;
+      flow?: PipelineLink;
+      /** rustc từ chối, hiện dòng lỗi đầu tiên của snippet này */
+      rejectedBy?: string;
+      /** In stdout của snippet này trong terminal */
+      output?: string;
+    }
+  | {
+      /** Thông báo lỗi thật của rustc, làm sáng từng phần */
+      type: 'error';
+      snippet: string;
+      focus: ErrorPart[];
+    }
+  | {
+      /** println! thay placeholder bằng giá trị */
+      type: 'format';
+      template: string;
+      values: Record<string, string>;
+      phase: 'template' | 'fill' | 'output';
+      /** Snippet có stdout dùng làm output */
+      output: string;
+      outputLine?: number;
+    }
+  | {
+      /** Thử thách: người học sửa code trên sân khấu, chạy thật trên Playground, đúng thì mở khoá bước sau */
+      type: 'challenge';
+      /** Mục tiêu, một câu ngắn. Hỗ trợ `code`. */
+      goal: string;
+      /** Snippet đưa vào ô sửa lúc đầu */
+      starter: string;
+      /** Snippet lời giải: phải chạy được (@expect ok); stdout của nó là đáp án */
+      solution: string;
+      /**
+       * Gợi ý mở dần từng cái, từ chung chung (hướng nghĩ) đến cụ thể (gần như đáp án).
+       * Hỗ trợ **đậm**, *nghiêng*, `code`.
+       */
+      hints: string[];
+    }
+  | {
+      /** Một câu trắc nghiệm (sinh từ LessonDef.quiz, không viết tay trong steps) */
+      type: 'quiz';
+      /** Khoá duy nhất trong bài, vd "q2" */
+      id: string;
+      index: number;
+      total: number;
+      question: string;
+      options: QuizOption[];
+    };
+
+export interface QuizOption {
+  /** Hỗ trợ `code`, **đậm** */
+  text: string;
+  /** Đúng một đáp án có correct: true */
+  correct?: true;
+  /** Vì sao đáp án này đúng / sai: hiện ra sau khi chọn */
+  why: string;
+}
+
+export interface QuizQuestion {
+  question: string;
+  /** Snippet minh hoạ hiện ở thẻ code (câu hỏi kiểu "chương trình này in gì?") */
+  code?: { snippet: string; lines?: number[] };
+  options: QuizOption[];
+}
+
+/** Các phần của một bài, theo thứ tự trình chiếu */
+export type LessonPart = 'learn' | 'pitfall' | 'quiz' | 'exercise';
+
+export const PART_LABEL: Record<LessonPart, string> = {
+  learn: 'Bài học',
+  pitfall: 'Bẫy lỗi',
+  quiz: 'Trắc nghiệm',
+  exercise: 'Bài tập',
+};
+
+export interface Note {
+  kind: 'notice' | 'warn' | 'tip';
+  text: string;
+}
+
+export interface Step {
+  title: string;
+  kind: StepKind;
+  /** Mỗi phần tử là một đoạn văn. Hỗ trợ **đậm**, *nghiêng*, `code`. */
+  body: string[];
+  note?: Note;
+  /** Thẻ code bên phải: snippet nào, sáng những dòng nào (đếm từ 1). Không có thì ẩn thẻ code. */
+  code?: { snippet: string; lines?: number[] };
+  scene: Scene;
+  /** Bảng thông tin nhỏ trong thẻ bước */
+  facts?: [string, string][];
+}
+
+export interface LessonDef {
+  slug: string;
+  number: number;
+  title: string;
+  /** Mục trong Rust Book, vd "ch01-02-hello-world" */
+  book: string;
+  /** Tên file hiển thị → nội dung file .rs (import ?raw) */
+  snippets: Record<string, { file: string; src: string }>;
+  /** Phần bài học */
+  steps: Step[];
+  /**
+   * Bẫy lỗi người học hay mắc (tuỳ bài): mỗi bẫy một bước kind 'pitfall',
+   * thường dùng cảnh 'error' với code sai thật để sân khấu hiện lỗi rustc thật.
+   */
+  pitfalls?: Step[];
+  /** Trắc nghiệm nhanh (tuỳ bài), thường 4 câu */
+  quiz?: QuizQuestion[];
+  /** Bài tập thực hành (tuỳ bài), 1–5 bài: mỗi bài một bước kind 'exercise' với cảnh 'challenge' */
+  exercises?: Step[];
+}
+
+/** Một bước sau khi ghép các phần lại để trình chiếu */
+export interface PlayStep extends Step {
+  part: LessonPart;
+  /** Thứ tự trong phần (đếm từ 1) và số bước của phần */
+  partIndex: number;
+  partTotal: number;
+}

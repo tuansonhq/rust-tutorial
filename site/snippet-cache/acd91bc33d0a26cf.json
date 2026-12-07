@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "Xin chào!\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nwarning: unused variable: `ten`\n --> src/main.rs:2:9\n  |\n2 |     let ten = \"Minh\";\n  |         ^^^ help: if this is intentional, prefix it with an underscore: `_ten`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused variable: `tuoi`\n --> src/main.rs:3:9\n  |\n3 |     let tuoi = 20;\n  |         ^^^^ help: if this is intentional, prefix it with an underscore: `_tuoi`\n\nwarning: `playground` (bin \"playground\") generated 2 warnings (run `cargo fix --bin \"playground\" -p playground` to apply 2 suggestions)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.53s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}

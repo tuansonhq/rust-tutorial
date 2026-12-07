@@ -1,0 +1,47 @@
+---
+import App from '@/layouts/App.astro';
+import { SITE } from '@/site';
+import { CHAPTERS, TOTAL_LESSONS } from '@/data/curriculum';
+import { LESSONS } from '@/lessons';
+
+const first = LESSONS[0];
+const totalSteps = LESSONS.reduce((n, l) => n + l.steps.length, 0);
+---
+
+<App>
+  <main class="center center--home">
+    <section class="welcome">
+      <p class="welcome__eyebrow">Miễn phí · Tiếng Việt · Theo Rust Book</p>
+      <h1>{SITE.tagline}</h1>
+      <p class="welcome__lead">
+        Mỗi bài là một chuỗi bước ngắn. Bạn tự bấm từng bước, xem chương trình Rust được biên dịch, chạy, báo lỗi, và
+        dữ liệu di chuyển trong bộ nhớ ra sao.
+      </p>
+      {
+        first && (
+          <a class="btn btn--primary btn--lg" href={`/bai/${first.slug}/`}>
+            <span>Bắt đầu: Bài {first.number} · {first.title}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+      <div class="welcome__stats">
+        <span><b>{CHAPTERS.length}</b> chương</span>
+        <span><b>{TOTAL_LESSONS}</b> bài</span>
+        <span><b>{LESSONS.length}</b> bài đã có · {totalSteps} bước</span>
+      </div>
+    </section>
+  </main>
+  <aside class="side">
+    <div class="card howto">
+      <div class="card__head"><span class="card__title">Cách học</span></div>
+      <ol class="howto__list">
+        <li><b>Sân khấu</b> ở giữa diễn lại từng việc chương trình làm.</li>
+        <li><b>Thẻ bước</b> bên phải giải thích bước đó trong 2–3 câu.</li>
+        <li><b>Thẻ code</b> làm sáng đúng dòng đang được giảng.</li>
+        <li>Dùng <kbd>←</kbd> <kbd>→</kbd> hoặc dải bước bên dưới để đi tiếp hay quay lại.</li>
+      </ol>
+      <p class="howto__foot">Mọi output và thông báo lỗi trên sân khấu đều lấy từ Rust thật (Rust Playground), không viết tay.</p>
+    </div>
+  </aside>
+</App>

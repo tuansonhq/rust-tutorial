@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror: prefix `toàn` is unknown\n --> src/main.rs:3:18\n  |\n3 |     println!('an toàn');\n  |                  ^^^^ unknown prefix\n  |\n  = note: prefixed identifiers and literals are reserved since Rust 2021\nhelp: if you meant to write a string literal, use double quotes\n  |\n3 -     println!('an toàn');\n3 +     println!(\"an toàn\");\n  |\n\nerror[E0762]: unterminated character literal\n --> src/main.rs:3:22\n  |\n3 |     println!('an toàn');\n  |                      ^^^\n  |\nhelp: if you meant to write a string literal, use double quotes\n  |\n3 -     println!('an toàn');\n3 +     println!(\"an toàn\");\n  |\n\nFor more information about this error, try `rustc --explain E0762`.\nerror: could not compile `playground` (bin \"playground\") due to 2 previous errors\n",
+  "exitDetail": "Exited with status 101"
+}
