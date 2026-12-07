@@ -1,0 +1,29 @@
+{
+  "name": "rust-tutorial-site",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "postinstall": "node scripts/cpu-compat.mjs",
+    "predev": "node scripts/cpu-compat.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/cpu-compat.mjs",
+    "build": "astro build",
+    "precheck": "node scripts/cpu-compat.mjs",
+    "check": "astro check",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "shiki": "^4.6.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
+  }
+}

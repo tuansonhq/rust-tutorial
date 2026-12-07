@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "Rust\nan toàn\nvà nhanh\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.56s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}

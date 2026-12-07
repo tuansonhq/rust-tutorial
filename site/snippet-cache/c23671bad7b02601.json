@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.54s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}

@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror: 2 positional arguments in format string, but there is 1 argument\n --> src/main.rs:3:20\n  |\n3 |     println!(\"Tên: {}, tuổi: {}\", ten);\n  |                    ^^        ^^   ---\n\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

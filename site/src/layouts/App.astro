@@ -1,0 +1,71 @@
+---
+import '@/styles/global.css';
+import { SITE } from '@/site';
+import Rail from '@/components/Rail.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Số bài đang mở, để sáng trong cây khoá học */
+  current?: number;
+}
+const { title, description = SITE.description, current } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('hocrust:theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <button type="button" class="icon-btn topbar__menu" data-rail-toggle aria-label="Mở danh sách bài học">☰</button>
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        <span class="brand__name">{SITE.name}</span>
+      </a>
+      <nav class="topbar__nav">
+        <a class="topbar__tab is-active" href="/">Học</a>
+        <span class="topbar__tab is-soon" title="Sắp có">Luyện tập</span>
+      </nav>
+      <div class="topbar__end">
+        <a class="topbar__link" href={SITE.bookBase} target="_blank" rel="noopener">Rust Book ↗</a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" /></svg>
+        </button>
+      </div>
+    </header>
+    <div class="app">
+      <Rail current={current} />
+      <slot />
+    </div>
+    <div class="scrim" data-rail-close></div>
+    <script>
+      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem('hocrust:theme', next);
+        } catch {}
+      });
+      const setRail = (open: boolean) => document.body.classList.toggle('rail-open', open);
+      document.querySelector('[data-rail-toggle]')?.addEventListener('click', () => setRail(true));
+      document.querySelector('[data-rail-close]')?.addEventListener('click', () => setRail(false));
+    </script>
+  </body>
+</html>
