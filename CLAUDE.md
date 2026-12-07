@@ -13,7 +13,7 @@ Kế hoạch website: `docs/plan.md`. Cách viết bài học: `site/README.md`.
 
 Website (chạy trong `site/`):
 ```bash
-npm run dev        # dev server http://localhost:4321 (hoặc: npx astro dev --background)
+npm run dev        # dev server http://localhost:4321/rust-tutorial/ (hoặc: npx astro dev --background)
 npm run build      # build tĩnh; chạy snippet trên Rust Playground, lỗi nếu khác @expect
 npm run check      # type check
 ```

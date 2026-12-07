@@ -1,6 +1,6 @@
 ---
 import App from '@/layouts/App.astro';
-import { SITE } from '@/site';
+import { SITE, url } from '@/site';
 import { CHAPTERS, TOTAL_LESSONS } from '@/data/curriculum';
 import { LESSONS } from '@/lessons';
 
@@ -19,7 +19,7 @@ const totalSteps = LESSONS.reduce((n, l) => n + l.steps.length, 0);
       </p>
       {
         first && (
-          <a class="btn btn--primary btn--lg" href={`/bai/${first.slug}/`}>
+          <a class="btn btn--primary btn--lg" href={url(`bai/${first.slug}/`)}>
             <span>Bắt đầu: Bài {first.number} · {first.title}</span>
             <span aria-hidden="true">→</span>
           </a>

@@ -397,6 +397,6 @@ Nhịp gợi ý: **2–3 bài/tuần**, khớp với nhịp tự học Rust Book
 2. **Nội dung**: viết lại bằng lời mình theo thứ tự Book (khuyến nghị) hay dịch sát?
 3. **Repo**: site nằm chung repo `rust-tutorial` (khuyến nghị, cùng `exercises/`) hay tách riêng?
 4. **Tên miền / thương hiệu**: tên site, có linh vật riêng không (không dùng lại Ferris làm logo chính nếu muốn nhận diện riêng)?
-5. **Hosting**: Vercel hay Cloudflare Pages?
+5. ~~**Hosting**~~: đã chốt GitHub Pages (07/12/2026), deploy bằng `.github/workflows/deploy.yml` khi push lên `main`: https://tuansonhq.github.io/rust-tutorial/
 
 Sau khi chốt: cập nhật `CLAUDE.md` và `.claude/rules/project-structure.md` cho đúng cấu trúc mới (hiện đang mô tả một Cargo project đơn), rồi bắt đầu P0.

@@ -2,6 +2,7 @@
 // Cột trái: cây khoá học + tiến độ (đọc từ localStorage).
 import { CHAPTERS, TOTAL_LESSONS } from '@/data/curriculum';
 import { lessonByNumber } from '@/lessons';
+import { url } from '@/site';
 
 interface Props {
   current?: number;
@@ -34,7 +35,7 @@ const { current } = Astro.props;
                 return (
                   <li>
                     {lesson ? (
-                      <a class:list={cls} href={`/bai/${lesson.slug}/`} data-lesson={lesson.slug} data-number={l.number}>
+                      <a class:list={cls} href={url(`bai/${lesson.slug}/`)} data-lesson={lesson.slug} data-number={l.number}>
                         <span class="rail__dot" />
                         {l.title}
                       </a>

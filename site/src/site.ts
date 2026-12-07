@@ -7,3 +7,12 @@ export const SITE = {
   bookBase: 'https://doc.rust-lang.org/stable/book/',
   repo: 'https://github.com/tuansonhq/rust-tutorial',
 };
+
+/**
+ * Đường dẫn trong site, có gắn tiền tố `base`: GitHub Pages phục vụ site ở /rust-tutorial/
+ * nên không được viết cứng "/bai/..." (sẽ trỏ ra ngoài site).
+ */
+export function url(path = ''): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return `${base}/${path.replace(/^\//, '')}`;
+}

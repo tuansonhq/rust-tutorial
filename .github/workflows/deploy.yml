@@ -1,0 +1,51 @@
+# Build website (site/) và deploy lên GitHub Pages mỗi khi push lên main.
+# Địa chỉ: https://tuansonhq.github.io/rust-tutorial/
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Chỉ một lần deploy chạy tại một thời điểm; không huỷ lần đang chạy dở
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      # Type check trước khi build
+      - run: npm run check
+      # Snippet đã có kết quả trong snippet-cache/ nên build không cần gọi Playground;
+      # snippet mới chưa có cache sẽ được chạy và kiểm tra @expect ngay tại đây
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

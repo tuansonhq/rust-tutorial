@@ -8,7 +8,7 @@ Kế hoạch: [`../docs/plan.md`](../docs/plan.md).
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321
+npm run dev       # http://localhost:4321/rust-tutorial/
 npm run build     # dựng site tĩnh vào dist/ (gọi Rust Playground cho snippet mới)
 npm run check     # kiểm tra kiểu
 ```

@@ -6,7 +6,7 @@ import { KIND_LABEL, PART_LABEL } from '@/lessons/types';
 import { buildSnippets } from '@/lib/build-lesson';
 import { chapterOf } from '@/data/curriculum';
 import { md, esc } from '@/lib/text';
-import { SITE } from '@/site';
+import { SITE, url } from '@/site';
 
 export function getStaticPaths() {
   return LESSONS.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
@@ -147,7 +147,7 @@ const payload = {
                   <span aria-hidden="true">→</span>
                 </button>
               ) : (
-                <a class="btn btn--primary" href="/">
+                <a class="btn btn--primary" href={url()}>
                   <span>Xong bài · về khoá học</span>
                   <span aria-hidden="true">✓</span>
                 </a>
