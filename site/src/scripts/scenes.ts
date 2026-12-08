@@ -4,6 +4,7 @@ import type { ErrorPart, PipelineLink, PipelineNode, Scene } from '@/lessons/typ
 import { cargoScene } from './cargo-scene';
 import { challengeScene, type ChallengeContext } from './challenge-scene';
 import { errorLinesHtml, esc } from './error-view';
+import { ioScene, scopeScene } from './io-scene';
 import type { SnippetData } from './player';
 import { quizScene, type QuizContext } from './quiz-scene';
 
@@ -35,7 +36,11 @@ export function createScene(stage: HTMLElement, scene: Scene, snippets: Snippets
             ? quizScene(stage, ctx)
             : scene.type === 'cargo'
               ? cargoScene(stage)
-              : challengeScene(stage, snippets, ctx);
+              : scene.type === 'io'
+                ? ioScene(stage)
+                : scene.type === 'scope'
+                  ? scopeScene(stage)
+                  : challengeScene(stage, snippets, ctx);
   stage.dataset.scene = scene.type;
   requestAnimationFrame(() => handle.update(scene, true));
   return handle;
@@ -124,23 +129,27 @@ function errorScene(stage: HTMLElement, snippets: Snippets): SceneHandle {
   const root = el(`
     <div class="err">
       <div class="term term--err">
-        <div class="term__bar"><span></span><span></span><span></span><em>$ rustc main.rs</em></div>
+        <div class="term__bar"><span></span><span></span><span></span><em data-cmd>$ rustc main.rs</em></div>
         <div class="err__body" data-body></div>
       </div>
     </div>`);
   stage.append(root);
   const body = root.querySelector<HTMLElement>('[data-body]')!;
+  const cmd = root.querySelector<HTMLElement>('[data-cmd]')!;
   let shownSnippet = '';
 
   return {
     update(scene) {
       if (scene.type !== 'error') return;
+      cmd.textContent = `$ ${scene.cmd ?? 'rustc main.rs'}`;
       if (scene.snippet !== shownSnippet) {
         shownSnippet = scene.snippet;
         body.classList.remove('is-swap');
         void body.offsetWidth;
         body.classList.add('is-swap');
         body.innerHTML = errorLinesHtml(snippets[scene.snippet].errorLines);
+        // Chỉ có cảnh báo (vẫn build được) thì tô vàng thay vì đỏ
+        root.classList.toggle('is-warn', /^warning/.test(snippets[scene.snippet].errorLines[0]?.text ?? ''));
       }
       const focus = new Set(scene.focus);
       for (const line of body.querySelectorAll<HTMLElement>('[data-part]')) {

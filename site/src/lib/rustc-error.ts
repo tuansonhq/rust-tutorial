@@ -11,7 +11,7 @@ export function parseRustcError(stderr: string): ErrorLine[] {
   let section: 'main' | 'note' | 'help' = 'main';
   for (const text of stderr.split('\n')) {
     let part: ErrorPart;
-    if (/^error/.test(text) || /panicked at/.test(text)) {
+    if (/^(error|warning)/.test(text) || /panicked at/.test(text)) {
       section = 'main';
       part = 'title';
     } else if (/^note:/.test(text) || /^\s*= note/.test(text)) {

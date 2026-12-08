@@ -32,10 +32,12 @@ Một bước gồm:
 | `body` | 1–3 câu ngắn. Hỗ trợ `` `code` ``, `**đậm**`, `*nghiêng*` |
 | `note` | Ô "Để ý" / "Cẩn thận" / "Mẹo" |
 | `code` | Snippet hiện ở thẻ code và các dòng được làm sáng |
-| `scene` | Trạng thái sân khấu: `pipeline` (main.rs → rustc → file chạy được → terminal), `error` (lỗi rustc thật, sáng từng phần), `format` (placeholder → giá trị) |
+| `scene` | Trạng thái sân khấu: `pipeline` (main.rs → rustc → file chạy được → terminal), `error` (lỗi/cảnh báo rustc thật, sáng từng phần; `cmd` đổi lệnh trên thanh terminal), `format` (placeholder → giá trị), `cargo` (cây thư mục + terminal chạy lệnh cargo), `io` (chương trình đang chạy: terminal kể cả chữ người dùng gõ, biến trong bộ nhớ, lời gọi và `Result` của nó), `scope` (std, prelude và `use`) |
 | `facts` | Bảng thông tin nhỏ (tuỳ chọn) |
 
 Cảnh mới: thêm kiểu vào `Scene` trong `types.ts` và hàm dựng trong `src/scripts/scenes.ts`.
+
+Output trong cảnh `cargo` và `io` viết tay trong `lesson.ts`, nên phải là output thật chạy trên máy (Playground không chạy được lệnh cargo, cũng không nhập được từ bàn phím). Ghi chú điều đó ở đầu `lesson.ts`.
 
 ### Bước thử thách
 

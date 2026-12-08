@@ -54,6 +54,8 @@ export type Scene =
       type: 'error';
       snippet: string;
       focus: ErrorPart[];
+      /** Lệnh hiện trên thanh terminal, mặc định "rustc main.rs" */
+      cmd?: string;
     }
   | {
       /** println! thay placeholder bằng giá trị */
@@ -96,6 +98,28 @@ export type Scene =
       term: TermEntry[];
     }
   | {
+      /** Chương trình đang chạy: terminal bên trái, biến trong bộ nhớ bên phải, lời gọi ở giữa */
+      type: 'io';
+      /** Những gì terminal đang hiện (output thật, chạy trên máy) */
+      term: IoLine[];
+      vars?: IoVar[];
+      /** Lời gọi đang chạy, hiện giữa terminal và biến, vd "read_line(&mut guess)" */
+      call?: string;
+      /** Chiều dữ liệu của lời gọi: 'in' = từ bàn phím vào biến, 'out' = từ biến ra terminal */
+      flow?: 'in' | 'out';
+      /** Lời gọi trả về Result gì, và `.expect` làm gì với nó */
+      result?: { value: string; ok: boolean; then: string };
+    }
+  | {
+      /** Thư viện chuẩn std: phần prelude tự có sẵn, phần khác phải `use` mới gọi gọn được */
+      type: 'scope';
+      prelude: string[];
+      /** Các module khác trong std */
+      modules: string[];
+      /** Module đã đưa vào chương trình bằng `use std::...;` */
+      used: string[];
+    }
+  | {
       /** Một câu trắc nghiệm (sinh từ LessonDef.quiz, không viết tay trong steps) */
       type: 'quiz';
       /** Khoá duy nhất trong bài, vd "q2" */
@@ -116,6 +140,26 @@ export interface SnippetDef {
    * File không phải Rust (vd 'toml') chỉ để xem: không chạy, không có nút "Thử sửa".
    */
   lang?: 'rust' | 'toml';
+}
+
+/** Một dòng trong terminal của cảnh "io" */
+export interface IoLine {
+  text: string;
+  /** Chữ người dùng gõ vào (kèm Enter) */
+  input?: true;
+  /** Dòng của stderr (vd thông báo panic) */
+  err?: true;
+}
+
+/** Một biến trong bộ nhớ của cảnh "io" */
+export interface IoVar {
+  name: string;
+  type?: string;
+  mut?: true;
+  /** Giá trị viết như trong code Rust, vd `5`, `""`, `"6\n"`. null = chưa có biến này. */
+  value: string | null;
+  /** Giá trị vừa đổi ở bước này */
+  changed?: true;
 }
 
 /** Một lệnh trong cảnh terminal của Cargo */

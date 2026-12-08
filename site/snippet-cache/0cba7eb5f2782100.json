@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror: expected expression, found `.`\n --> src/main.rs:7:9\n  |\n7 |         .read_line(&mut guess);\n  |         ^ expected expression\n\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}
