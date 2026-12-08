@@ -241,6 +241,11 @@ export const CHAPTERS: Chapter[] = [
 
 export const TOTAL_LESSONS = CHAPTERS.reduce((n, c) => n + c.lessons.length, 0);
 
+/** Bài kế tiếp trong lộ trình (đã viết hay chưa) */
+export function plannedAfter(lessonNumber: number): PlannedLesson | undefined {
+  return CHAPTERS.flatMap((c) => c.lessons).find((l) => l.number === lessonNumber + 1);
+}
+
 export function chapterOf(lessonNumber: number): Chapter | undefined {
   return CHAPTERS.find((c) => c.lessons.some((l) => l.number === lessonNumber));
 }

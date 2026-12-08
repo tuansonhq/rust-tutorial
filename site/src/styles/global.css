@@ -2042,6 +2042,28 @@ a.rail__lesson:hover {
   }
 }
 
+/* Báo xong phần bài học, và trạng thái ở trang chủ */
+.lesson-end,
+.welcome__status {
+  margin: 0.9rem 0 0.2rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--ok-soft);
+  font-size: 0.88rem;
+}
+.lesson-end b:first-child,
+.welcome__status b:first-child {
+  color: var(--ok);
+}
+.lesson-end a {
+  font-weight: 650;
+}
+.welcome__status {
+  max-width: 560px;
+  margin-top: 1rem;
+}
+
 /* ================= Responsive ================= */
 .scrim {
   display: none;

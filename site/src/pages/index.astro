@@ -1,11 +1,23 @@
 ---
 import App from '@/layouts/App.astro';
 import { SITE, url } from '@/site';
-import { CHAPTERS, TOTAL_LESSONS } from '@/data/curriculum';
+import { CHAPTERS, TOTAL_LESSONS, plannedAfter } from '@/data/curriculum';
 import { LESSONS } from '@/lessons';
+import { playSteps } from '@/lessons/play';
 
 const first = LESSONS[0];
 const totalSteps = LESSONS.reduce((n, l) => n + l.steps.length, 0);
+// Cho script phía trình duyệt chọn nút "Học tiếp" theo tiến độ
+const homeData = LESSONS.map((l) => {
+  const next = plannedAfter(l.number);
+  return {
+    slug: l.slug,
+    href: url(`bai/${l.slug}/`),
+    name: `Bài ${l.number} · ${l.title}`,
+    steps: playSteps(l).steps.length,
+    next: next ? `Bài ${next.number} · ${next.title}` : null,
+  };
+});
 ---
 
 <App>
@@ -19,10 +31,11 @@ const totalSteps = LESSONS.reduce((n, l) => n + l.steps.length, 0);
       </p>
       {
         first && (
-          <a class="btn btn--primary btn--lg" href={url(`bai/${first.slug}/`)}>
-            <span>Bắt đầu: Bài {first.number} · {first.title}</span>
+          <a class="btn btn--primary btn--lg" href={url(`bai/${first.slug}/`)} data-continue>
+            <span data-continue-text>Bắt đầu: Bài {first.number} · {first.title}</span>
             <span aria-hidden="true">→</span>
           </a>
+          <p class="welcome__status" data-continue-note hidden />
         )
       }
       <div class="welcome__stats">
@@ -44,4 +57,45 @@ const totalSteps = LESSONS.reduce((n, l) => n + l.steps.length, 0);
       <p class="howto__foot">Mọi output và thông báo lỗi trên sân khấu đều lấy từ Rust thật (Rust Playground), không viết tay.</p>
     </div>
   </aside>
+  <script type="application/json" id="home-data" set:html={JSON.stringify(homeData).replace(/</g, '\\u003c')} />
 </App>
+
+<script>
+  import { readProgress } from '@/scripts/progress';
+
+  interface HomeLesson {
+    slug: string;
+    href: string;
+    name: string;
+    steps: number;
+    next: string | null;
+  }
+  const lessons: HomeLesson[] = JSON.parse(document.getElementById('home-data')!.textContent!);
+  const progress = readProgress();
+  const btn = document.querySelector<HTMLAnchorElement>('[data-continue]');
+  const text = document.querySelector<HTMLElement>('[data-continue-text]');
+  const note = document.querySelector<HTMLElement>('[data-continue-note]');
+
+  // Chưa học gì thì giữ nút "Bắt đầu"; có tiến độ thì đưa tới bài đang dở hoặc bài kế tiếp
+  if (btn && text && note && lessons.some((l) => progress[l.slug])) {
+    const doing = lessons.find((l) => progress[l.slug] && !progress[l.slug].done);
+    const fresh = lessons.find((l) => !progress[l.slug]);
+    if (doing) {
+      const step = progress[doing.slug].step + 1;
+      btn.href = `${doing.href}#buoc-${step}`;
+      text.textContent = `Học tiếp: ${doing.name} (bước ${step} / ${doing.steps})`;
+    } else if (fresh) {
+      btn.href = fresh.href;
+      text.textContent = `Bài tiếp: ${fresh.name}`;
+    } else {
+      // Đã xong mọi bài hiện có
+      const last = lessons[lessons.length - 1];
+      btn.href = last.href;
+      text.textContent = `Ôn lại: ${last.name}`;
+      note.hidden = false;
+      note.innerHTML = `<b>🎉 Bạn đã học xong tất cả bài hiện có.</b> ${
+        last.next ? `Bài tiếp theo, <b>${last.next}</b>, đang được soạn.` : ''
+      }`;
+    }
+  }
+</script>

@@ -1,10 +1,10 @@
 ---
 import App from '@/layouts/App.astro';
-import { LESSONS } from '@/lessons';
+import { LESSONS, lessonByNumber } from '@/lessons';
 import { playSteps } from '@/lessons/play';
 import { KIND_LABEL, PART_LABEL } from '@/lessons/types';
 import { buildSnippets } from '@/lib/build-lesson';
-import { chapterOf } from '@/data/curriculum';
+import { chapterOf, plannedAfter } from '@/data/curriculum';
 import { md, esc } from '@/lib/text';
 import { SITE, url } from '@/site';
 
@@ -17,6 +17,10 @@ const snippets = await buildSnippets(lesson);
 const chapter = chapterOf(lesson.number)!;
 const indexInChapter = chapter.lessons.findIndex((l) => l.number === lesson.number) + 1;
 const { steps, parts } = playSteps(lesson);
+// Bài kế tiếp trong lộ trình, và bản đã viết của nó (nếu có)
+const nextPlanned = plannedAfter(lesson.number);
+const nextLesson = nextPlanned && lessonByNumber.get(nextPlanned.number);
+const nextName = nextPlanned && `Bài ${nextPlanned.number} · ${nextPlanned.title}`;
 const total = steps.length;
 const partStart = new Map(parts.map((p) => [p.start, p]));
 const stepCount = (s: (typeof steps)[number]) =>
@@ -135,6 +139,21 @@ const payload = {
                 </button>
               </div>
             )}
+            {s.part === 'learn' && s.partIndex === s.partTotal && (
+              <div class="lesson-end">
+                <b>✓ Bạn đã học xong phần bài học.</b>
+                {i < total - 1 ? ' Các bước sau là luyện tập: bẫy lỗi, trắc nghiệm, bài tập. ' : ' '}
+                {nextLesson ? (
+                  <a href={url(`bai/${nextLesson.slug}/`)}>Hoặc sang {nextName} →</a>
+                ) : (
+                  nextPlanned && (
+                    <span>
+                      Bài tiếp theo, <b>{nextName}</b>, đang được soạn.
+                    </span>
+                  )
+                )}
+              </div>
+            )}
             <div class="step__nav">
               {i > 0 && (
                 <button type="button" class="btn" data-prev>
@@ -146,9 +165,14 @@ const payload = {
                   <span>Tiếp: {nextLabel(i)}</span>
                   <span aria-hidden="true">→</span>
                 </button>
+              ) : nextLesson ? (
+                <a class="btn btn--primary" href={url(`bai/${nextLesson.slug}/`)}>
+                  <span>Bài tiếp: {nextName}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
               ) : (
                 <a class="btn btn--primary" href={url()}>
-                  <span>Xong bài · về khoá học</span>
+                  <span>Xong bài · về trang chủ</span>
                   <span aria-hidden="true">✓</span>
                 </a>
               )}
