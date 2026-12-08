@@ -29,6 +29,8 @@ export function startPlayer(): void {
   const codeEls = new Map([...document.querySelectorAll<HTMLElement>('[data-code]')].map((el) => [el.dataset.code!, el]));
   const countEl = document.querySelector('[data-step-count]')!;
   const codeCard = document.querySelector<HTMLElement>('[data-codecard]');
+  const codeFile = document.querySelector<HTMLElement>('[data-code-file]');
+  const sandboxBtn = document.querySelector<HTMLElement>('[data-sandbox-open]');
 
   let current = -1;
   let scene: SceneHandle | null = null;
@@ -115,6 +117,9 @@ export function startPlayer(): void {
       const on = key === step.code?.snippet;
       el.hidden = !on;
       if (!on) continue;
+      if (codeFile) codeFile.textContent = el.dataset.file ?? '';
+      // Chỉ code Rust mới chạy thử được trong sân chơi
+      if (sandboxBtn) sandboxBtn.hidden = el.dataset.lang !== 'rust';
       const lines = el.querySelectorAll('.line');
       const hl = new Set(step.code?.lines ?? []);
       lines.forEach((ln, k) => {

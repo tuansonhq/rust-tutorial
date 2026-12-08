@@ -81,6 +81,21 @@ export type Scene =
       hints: string[];
     }
   | {
+      /** Cây thư mục project + terminal chạy lệnh cargo */
+      type: 'cargo';
+      /**
+       * Các mục trong cây, theo thứ tự hiển thị. Thư mục kết thúc bằng "/".
+       * Độ sâu tính theo số dấu "/" (vd "hello_cargo/src/main.rs" nằm trong "hello_cargo/src/").
+       */
+      tree: string[];
+      /** Mục vừa xuất hiện ở bước này (có hiệu ứng "mới") */
+      added?: string[];
+      /** Mục đang được nói tới; các mục khác mờ đi */
+      focus?: string[];
+      /** Các lệnh hiện trong terminal, lệnh cuối là lệnh của bước này */
+      term: TermEntry[];
+    }
+  | {
       /** Một câu trắc nghiệm (sinh từ LessonDef.quiz, không viết tay trong steps) */
       type: 'quiz';
       /** Khoá duy nhất trong bài, vd "q2" */
@@ -90,6 +105,27 @@ export type Scene =
       question: string;
       options: QuizOption[];
     };
+
+/** Một file hiện ở thẻ code */
+export interface SnippetDef {
+  /** Tên hiện ở đầu thẻ code, vd "main.rs", "src/main.rs", "Cargo.toml" */
+  file: string;
+  src: string;
+  /**
+   * Mặc định 'rust': chạy trên Playground lúc build và kiểm tra `// @expect`.
+   * File không phải Rust (vd 'toml') chỉ để xem: không chạy, không có nút "Thử sửa".
+   */
+  lang?: 'rust' | 'toml';
+}
+
+/** Một lệnh trong cảnh terminal của Cargo */
+export interface TermEntry {
+  /** Thư mục hiện tại hiện ở dấu nhắc, vd "~/projects/hello_cargo" */
+  cwd: string;
+  cmd: string;
+  /** Output thật của lệnh (chạy trên máy, không viết tay) */
+  out?: string;
+}
 
 export interface QuizOption {
   /** Hỗ trợ `code`, **đậm** */
@@ -142,7 +178,7 @@ export interface LessonDef {
   /** Mục trong Rust Book, vd "ch01-02-hello-world" */
   book: string;
   /** Tên file hiển thị → nội dung file .rs (import ?raw) */
-  snippets: Record<string, { file: string; src: string }>;
+  snippets: Record<string, SnippetDef>;
   /** Phần bài học */
   steps: Step[];
   /**

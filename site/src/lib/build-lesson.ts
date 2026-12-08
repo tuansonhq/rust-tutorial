@@ -9,6 +9,7 @@ import { parseSnippet } from './snippet';
 
 export interface BuiltSnippet {
   file: string;
+  lang: 'rust' | 'toml';
   code: string;
   codeHtml: string;
   expect: Outcome;
@@ -19,7 +20,25 @@ export interface BuiltSnippet {
 
 export async function buildSnippets(lesson: LessonDef): Promise<Record<string, BuiltSnippet>> {
   const out: Record<string, BuiltSnippet> = {};
-  for (const [key, { file, src }] of Object.entries(lesson.snippets)) {
+  for (const [key, { file, src, lang = 'rust' }] of Object.entries(lesson.snippets)) {
+    // File không phải Rust (Cargo.toml...) chỉ để xem: không chạy, không kiểm tra
+    if (lang !== 'rust') {
+      out[key] = {
+        file,
+        lang,
+        code: src,
+        codeHtml: await codeToHtml(src.replace(/\n$/, ''), {
+          lang,
+          themes: { light: 'github-light', dark: 'github-dark' },
+          defaultColor: false,
+        }),
+        expect: 'ok',
+        stdout: '',
+        stderr: '',
+        errorLines: [],
+      };
+      continue;
+    }
     const snip = parseSnippet(src);
     const result = await getCachedRun(snip);
     if (result) {
@@ -35,6 +54,7 @@ export async function buildSnippets(lesson: LessonDef): Promise<Record<string, B
     const stderr = result ? cleanStderr(result.stderr) : '';
     out[key] = {
       file,
+      lang,
       code: snip.code,
       codeHtml: await codeToHtml(snip.code.replace(/\n$/, ''), {
         lang: 'rust',

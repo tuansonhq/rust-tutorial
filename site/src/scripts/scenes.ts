@@ -1,6 +1,7 @@
 // Các cảnh trên sân khấu. Mỗi cảnh dựng DOM một lần rồi chỉ đổi class giữa các bước,
 // để CSS transition tạo chuyển động.
 import type { ErrorPart, PipelineLink, PipelineNode, Scene } from '@/lessons/types';
+import { cargoScene } from './cargo-scene';
 import { challengeScene, type ChallengeContext } from './challenge-scene';
 import { errorLinesHtml, esc } from './error-view';
 import type { SnippetData } from './player';
@@ -32,7 +33,9 @@ export function createScene(stage: HTMLElement, scene: Scene, snippets: Snippets
           ? formatScene(stage, snippets)
           : scene.type === 'quiz'
             ? quizScene(stage, ctx)
-            : challengeScene(stage, snippets, ctx);
+            : scene.type === 'cargo'
+              ? cargoScene(stage)
+              : challengeScene(stage, snippets, ctx);
   stage.dataset.scene = scene.type;
   requestAnimationFrame(() => handle.update(scene, true));
   return handle;
