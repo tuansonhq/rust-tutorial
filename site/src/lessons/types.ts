@@ -204,6 +204,23 @@ export type Scene =
       marks: ExprMark[];
     }
   | {
+      /**
+       * Bộ nhớ lúc chạy: stack (các khung hàm và biến) bên trái, heap và vùng chỉ đọc trong file chạy
+       * bên phải. Con trỏ vẽ thành mũi tên: tới khối heap, tới dữ liệu trong file chạy, hoặc tới biến khác.
+       */
+      type: 'memory';
+      /** Các khung trên stack, `main` trước; khung cuối là khung đang chạy (nằm trên cùng) */
+      stack: MemFrame[];
+      heap?: MemBlock[];
+      /** Dữ liệu nằm sẵn trong file chạy, vd nội dung string literal */
+      binary?: MemBlock[];
+      /** Việc vừa xảy ra, hiện thành dải chữ phía trên, vd "drop(s): trả bộ nhớ heap" */
+      event?: string;
+      /** Snippet có stdout hiện trong terminal bên dưới */
+      output?: string;
+      upto?: number;
+    }
+  | {
       /** Vòng lặp đang chạy: đầu vòng lặp, đang ở vòng thứ mấy, điều kiện/phần tử của vòng này, break/continue */
       type: 'loop';
       /** Đầu vòng lặp, vd "loop", "while number != 0", "for element in a" */
@@ -309,6 +326,40 @@ export interface SnippetDef {
    * File không phải Rust (vd 'toml') chỉ để xem: không chạy, không có nút "Thử sửa".
    */
   lang?: 'rust' | 'toml';
+}
+
+/** Một khung hàm trên stack của cảnh "memory" */
+export interface MemFrame {
+  fn: string;
+  vars: MemVar[];
+  /** Hàm đã chạy xong: khung sắp bị bỏ khỏi stack */
+  done?: true;
+}
+
+/** Một biến trên stack của cảnh "memory" */
+export interface MemVar {
+  name: string;
+  type?: string;
+  mut?: true;
+  /** Giá trị nằm ngay trên stack, vd "5" */
+  value?: string;
+  /** Con trỏ: `to` là id khối heap/binary hoặc id biến khác; offset/len/cap như trong code Rust */
+  ptr?: { to: string; offset?: number; len?: number; cap?: number };
+  /** moved: giá trị đã move đi; gone: hết scope; new: vừa tạo; changed: vừa đổi */
+  state?: 'moved' | 'gone' | 'new' | 'changed';
+  /** Id để con trỏ khác trỏ tới (mặc định là name) */
+  id?: string;
+}
+
+/** Một khối dữ liệu (chuỗi ký tự) trên heap hoặc trong file chạy */
+export interface MemBlock {
+  id: string;
+  /** Nội dung, mỗi ký tự một ô (một byte với chữ ASCII) */
+  text: string;
+  /** Số ô đã xin (capacity); thừa ra so với text thì vẽ ô trống */
+  cap?: number;
+  /** new: vừa cấp phát; freed: đã giải phóng (drop) */
+  state?: 'new' | 'freed';
 }
 
 /** Một nhánh của cảnh "branch" */

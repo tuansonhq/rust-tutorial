@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0425]: cannot find value `message` in this scope\n --> src/main.rs:7:16\n  |\n7 |     println!(\"{message} vẫn còn dùng được\");\n  |                ^^^^^^^\n  |\nhelp: the binding `message` is available in a different scope in the same function\n --> src/main.rs:3:13\n  |\n3 |         let message = String::from(\"Bên trong khối\");\n  |             ^^^^^^^\n\nFor more information about this error, try `rustc --explain E0425`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

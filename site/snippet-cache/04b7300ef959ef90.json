@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0423]: cannot find value `String` in this scope\n --> src/main.rs:2:13\n  |\n2 |     let s = String.from(\"hello\");\n  |             ^^^^^^\n  |\n  = note: a struct named `String` exists in another namespace\nhelp: use the path separator to refer to an item\n  |\n2 -     let s = String.from(\"hello\");\n2 +     let s = String::from(\"hello\");\n  |\n\nFor more information about this error, try `rustc --explain E0423`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

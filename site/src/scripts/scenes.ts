@@ -10,6 +10,7 @@ import { callsScene, exprScene } from './func-scene';
 import { errorLinesHtml, esc } from './error-view';
 import { ioScene, matchScene, scopeScene } from './io-scene';
 import { loopScene } from './loop-scene';
+import { memoryScene } from './memory-scene';
 import { bitsScene, intsScene } from './num-scene';
 import type { SnippetData } from './player';
 import { roadmapScene } from './roadmap-scene';
@@ -67,7 +68,9 @@ export function createScene(stage: HTMLElement, scene: Scene, snippets: Snippets
                                     ? branchScene(stage, snippets)
                                     : scene.type === 'loop'
                                       ? loopScene(stage, snippets)
-                                      : challengeScene(stage, snippets, ctx);
+                                      : scene.type === 'memory'
+                                        ? memoryScene(stage, snippets)
+                                        : challengeScene(stage, snippets, ctx);
   stage.dataset.scene = scene.type;
   requestAnimationFrame(() => handle.update(scene, true));
   return handle;
