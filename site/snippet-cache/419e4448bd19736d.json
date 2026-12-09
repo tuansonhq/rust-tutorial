@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0382]: borrow of moved value: `s1`\n --> src/main.rs:5:25\n  |\n2 |     let s1 = String::from(\"ownership\");\n  |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait\n3 |     let s2 = s1;\n  |              -- value moved here\n4 |\n5 |     println!(\"Đang học {s1}\");\n  |                         ^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n3 |     let s2 = s1.clone();\n  |                ++++++++\n\nwarning: unused variable: `s2`\n --> src/main.rs:3:9\n  |\n3 |     let s2 = s1;\n  |         ^^ help: if this is intentional, prefix it with an underscore: `_s2`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nFor more information about this error, try `rustc --explain E0382`.\nwarning: `playground` (bin \"playground\") generated 1 warning\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error; 1 warning emitted\n",
+  "exitDetail": "Exited with status 101"
+}

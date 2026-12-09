@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0382]: borrow of moved value: `person`\n --> src/main.rs:8:27\n  |\n6 |     let person = (30, String::from(\"Lan\"));\n  |         ------ move occurs because `person` has type `(i32, String)`, which does not implement the `Copy` trait\n7 |     let moved = person;\n  |                 ------ value moved here\n8 |     println!(\"{:?} {:?}\", person, moved);\n  |                           ^^^^^^ value borrowed here after move\n  |\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     let moved = person.clone();\n  |                       ++++++++\n\nFor more information about this error, try `rustc --explain E0382`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}
