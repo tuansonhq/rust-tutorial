@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror: expected `;`, found `println`\n  --> src/main.rs:9:6\n   |\n 9 |     }\n   |      ^ help: add `;` here\n10 |\n11 |     println!(\"Kết quả là {result}\");\n   |     ------- unexpected token\n\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

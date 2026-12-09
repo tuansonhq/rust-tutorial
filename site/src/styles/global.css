@@ -3577,6 +3577,164 @@ a.rail__lesson:hover {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
+/* ================= Scene: loop (vòng lặp đang chạy) ================= */
+.lp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 250px);
+  grid-template-areas: 'loop mem' 'term term';
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 860px);
+  margin-block: auto;
+}
+.lp.no-vars {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'loop' 'term';
+}
+.lp.no-vars .lp__mem {
+  display: none;
+}
+.lp__loop {
+  grid-area: loop;
+  min-width: 0;
+}
+.lp__mem {
+  grid-area: mem;
+}
+.lp .io__term {
+  grid-area: term;
+}
+.lp .io__body {
+  min-height: 90px;
+  max-height: 230px;
+}
+.lp__box {
+  display: grid;
+  gap: 10px;
+  padding: 0.75rem 0.9rem 0.9rem;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  background: var(--panel);
+  transition: border-color 0.35s, opacity 0.35s;
+}
+.lp__box.is-stopped {
+  border-color: var(--line);
+  border-style: dashed;
+}
+.lp__box--outer {
+  border-color: var(--faint);
+  background: var(--panel-2);
+}
+.lp__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font: 0.88rem/1.5 var(--font-mono);
+}
+.lp__kw {
+  color: var(--accent);
+  font-weight: 800;
+}
+.lp__label {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.lp__round {
+  padding: 0.1rem 0.55rem;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font: 800 0.74rem/1.5 var(--font-sans);
+  white-space: nowrap;
+  animation: lp-pop 0.35s both;
+}
+.lp__round.is-idle {
+  background: var(--panel-2);
+  color: var(--faint);
+  animation: none;
+}
+@keyframes lp-pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+}
+.lp__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lp__item {
+  min-width: 2.4rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  font: 700 0.82rem/1.4 var(--font-mono);
+  text-align: center;
+  transition: opacity 0.3s, background 0.3s, border-color 0.3s;
+}
+.lp__item.is-done {
+  opacity: 0.4;
+}
+.lp__item.is-now {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.lp__check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font: 0.84rem/1.5 var(--font-mono);
+}
+.lp__check b {
+  padding: 0.05rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+.lp__check b.is-true {
+  background: var(--ok);
+  color: var(--panel);
+}
+.lp__check b.is-false {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.lp__event {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  font: 700 0.82rem/1.45 var(--font-mono);
+  animation: type-in 0.35s both;
+}
+.lp__event span {
+  font-size: 1rem;
+}
+.lp__event--again,
+.lp__event--continue {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.lp__event--break,
+.lp__event--exit {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.stage[data-scene='loop'] {
+  place-items: center;
+}
+@container (max-width: 640px) {
+  .lp {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'loop' 'mem' 'term';
+  }
+}
 @container (max-width: 640px) {
   .mt__arms {
     padding-left: 0;

@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "giá trị là: 10\ngiá trị là: 20\ngiá trị là: 30\ngiá trị là: 40\ngiá trị là: 50\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.52s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}

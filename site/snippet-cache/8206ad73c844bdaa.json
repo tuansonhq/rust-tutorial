@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0571]: `break` with value from a `while` loop\n --> src/main.rs:7:13\n  |\n4 |     let result = while counter < 10 {\n  |                  ------------------ you can't `break` with a value in a `while` loop\n...\n7 |             break counter * 2;\n  |             ^^^^^^^^^^^^^^^^^ can only break with a value inside `loop` or breakable block\n  |\nhelp: use `break` on its own without a value inside this `while` loop\n  |\n7 -             break counter * 2;\n7 +             break;\n  |\n\nFor more information about this error, try `rustc --explain E0571`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

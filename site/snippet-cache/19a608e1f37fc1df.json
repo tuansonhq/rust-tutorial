@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "Luỹ thừa đầu tiên của 2 vượt 1000 là 1024\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.52s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}

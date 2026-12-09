@@ -34,7 +34,9 @@ export function varHtml(v: IoVar): string {
   return `<div class="${cls.join(' ')}"${depth} data-var="${esc(v.name)}"><div class="io__decl">${head}${tag}</div>${val}${bytes}</div>`;
 }
 
-function termLines(sc: IoScene, snippets: Record<string, SnippetData>): IoLine[] {
+type TermSource = Pick<IoScene, 'term' | 'output' | 'upto' | 'panic'>;
+
+function termLines(sc: TermSource, snippets: Record<string, SnippetData>): IoLine[] {
   const lines = [...(sc.term ?? [])];
   if (sc.output) {
     const out = (snippets[sc.output]?.stdout ?? '').replace(/\n$/, '').split('\n');
@@ -44,12 +46,13 @@ function termLines(sc: IoScene, snippets: Record<string, SnippetData>): IoLine[]
   return lines;
 }
 
-function termHtml(sc: IoScene, snippets: Record<string, SnippetData>): string {
+/** Nội dung terminal: dòng viết tay rồi tới stdout thật của snippet (và stderr nếu panic) */
+export function termHtml(sc: TermSource, snippets: Record<string, SnippetData>): string {
   const lines = termLines(sc, snippets);
   if (!lines.length) return '<span class="io__idle">(chưa in gì)</span>';
   return lines
     .map((l, k) => {
-      const cls = l.input ? 'io__in' : l.err ? 'io__err' : 'io__out';
+      const cls = l.input || l.key ? 'io__in' : l.err ? 'io__err' : 'io__out';
       return `<span class="io__line ${cls}" style="--k:${k}">${esc(l.text) || ' '}${l.input ? '<i class="io__enter">↵</i>' : ''}</span>`;
     })
     .join('\n');

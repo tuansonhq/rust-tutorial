@@ -204,6 +204,31 @@ export type Scene =
       marks: ExprMark[];
     }
   | {
+      /** Vòng lặp đang chạy: đầu vòng lặp, đang ở vòng thứ mấy, điều kiện/phần tử của vòng này, break/continue */
+      type: 'loop';
+      /** Đầu vòng lặp, vd "loop", "while number != 0", "for element in a" */
+      head: string;
+      /** Vòng lặp bao ngoài khi lồng nhau, vd { head: "'counting_up: loop", round: 2 } */
+      outer?: { head: string; round?: number };
+      /** Đang ở vòng thứ mấy (0 = chưa vào vòng lặp) */
+      round: number;
+      /** Điều kiện vừa xét (của while, hoặc if trong thân), vd { text: 'number != 0', value: true } */
+      check?: { text: string; value: boolean };
+      /** for: các phần tử lần lượt được lấy ra; phần tử thứ `round` là phần tử của vòng này */
+      items?: string[];
+      vars?: IoVar[];
+      /** Việc vừa xảy ra: quay lại đầu vòng, break, continue, hay thoát vì điều kiện false / hết phần tử */
+      event?: { kind: 'again' | 'break' | 'continue' | 'exit'; label: string };
+      /** Terminal: dòng viết tay (output thật chạy trên máy) */
+      term?: IoLine[];
+      /** Snippet có stdout hiện trong terminal */
+      output?: string;
+      /** Chỉ hiện tới dòng thứ mấy của stdout */
+      upto?: number;
+      /** In tiếp stderr thật (thông báo panic) của snippet `output` */
+      panic?: true;
+    }
+  | {
       /** Chuỗi if / else if / else: xét từng điều kiện từ trên xuống, chạy nhánh đầu tiên đúng */
       type: 'branch';
       /** Biến đang có, vd "number = 6" */
@@ -304,6 +329,8 @@ export interface IoLine {
   text: string;
   /** Chữ người dùng gõ vào (kèm Enter) */
   input?: true;
+  /** Phím tắt người dùng bấm (vd ctrl-C hiện thành ^C), không kèm Enter */
+  key?: true;
   /** Dòng của stderr (vd thông báo panic) */
   err?: true;
 }
