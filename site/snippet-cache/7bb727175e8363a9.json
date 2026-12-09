@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0317]: `if` may be missing an `else` clause\n --> src/main.rs:4:18\n  |\n4 |     let number = if condition { 5 };\n  |                  ^^^^^^^^^^^^^^^-^^\n  |                  |              |\n  |                  |              found here\n  |                  expected integer, found `()`\n  |\n  = note: `if` expressions without `else` evaluate to `()`\n  = help: consider adding an `else` block that evaluates to the expected type\n\nFor more information about this error, try `rustc --explain E0317`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

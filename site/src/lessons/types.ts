@@ -204,6 +204,21 @@ export type Scene =
       marks: ExprMark[];
     }
   | {
+      /** Chuỗi if / else if / else: xét từng điều kiện từ trên xuống, chạy nhánh đầu tiên đúng */
+      type: 'branch';
+      /** Biến đang có, vd "number = 6" */
+      given?: string;
+      /** Kết quả của cả biểu thức if được gắn vào biến, vd { name: 'number', value: '5' } */
+      bind?: { name: string; value?: string };
+      arms: BranchArm[];
+      /** Đã xét tới nhánh thứ mấy (0 = chưa xét nhánh nào) */
+      checked: number;
+      /** Nhánh được chạy (đếm từ 0), phải nằm trong số nhánh đã xét */
+      taken?: number;
+      /** Snippet mà stdout thật hiện bên dưới */
+      output?: string;
+    }
+  | {
       /** Comment: code bạn viết (comment được tô) cạnh code compiler thực sự nhìn thấy (comment đã bị bỏ) */
       type: 'comments';
       snippet: string;
@@ -269,6 +284,14 @@ export interface SnippetDef {
    * File không phải Rust (vd 'toml') chỉ để xem: không chạy, không có nút "Thử sửa".
    */
   lang?: 'rust' | 'toml';
+}
+
+/** Một nhánh của cảnh "branch" */
+export interface BranchArm {
+  /** Điều kiện, vd "number % 4 == 0"; bỏ trống là nhánh else */
+  cond?: string;
+  /** Thân nhánh, vd 'println!("...")' */
+  body: string;
 }
 
 export interface MatchArm {

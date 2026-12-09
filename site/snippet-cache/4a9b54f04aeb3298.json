@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror: expected `{`, found `println`\n --> src/main.rs:5:9\n  |\n5 |         println!(\"number nhỏ hơn 5\");\n  |         ^^^^^^^ expected `{`\n  |\nnote: the `if` expression is missing a block after this condition\n --> src/main.rs:4:8\n  |\n4 |     if number < 5\n  |        ^^^^^^^^^^\nhelp: you might have meant to write this as part of a block\n  |\n5 |         { println!(\"number nhỏ hơn 5\"); }\n  |         +                               +\n\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

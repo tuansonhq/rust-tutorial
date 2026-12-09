@@ -3542,6 +3542,41 @@ a.rail__lesson:hover {
   }
 }
 
+/* ================= Scene: branch (chuỗi if / else if / else, dùng lại khung của match) ================= */
+.br .mt__arm {
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+}
+.br__val {
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 6px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.br .is-match .br__val {
+  background: var(--ok);
+  color: var(--panel);
+}
+.br .mt__arm.is-miss .mt__pat {
+  text-decoration: none;
+}
+.mt__value.is-unknown {
+  background: var(--panel-2);
+  color: var(--faint);
+}
+.br .mt__out code {
+  white-space: pre;
+}
+.stage[data-scene='branch'] {
+  place-items: center;
+}
+@container (max-width: 640px) {
+  .br .mt__arm {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
 @container (max-width: 640px) {
   .mt__arms {
     padding-left: 0;
