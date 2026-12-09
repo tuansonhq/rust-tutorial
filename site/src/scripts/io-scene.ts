@@ -1,8 +1,9 @@
 // Cảnh "io": chương trình đang chạy. Terminal bên trái (kể cả chữ người dùng gõ),
 // bộ nhớ (các biến) bên phải, lời gọi đang chạy và Result nó trả về ở giữa.
 // Cảnh "scope": thư viện chuẩn std, phần prelude tự có sẵn, `use` đưa thêm tên vào chương trình.
-import type { IoVar, Scene } from '@/lessons/types';
+import type { IoLine, IoVar, Scene } from '@/lessons/types';
 import { esc } from './error-view';
+import type { SnippetData } from './player';
 import type { SceneHandle } from './scenes';
 
 type IoScene = Extract<Scene, { type: 'io' }>;
@@ -14,7 +15,7 @@ function valueHtml(v: string): string {
 }
 
 function varHtml(v: IoVar): string {
-  const head = `<span class="io__kw">let</span> ${v.mut ? '<span class="io__kw">mut</span> ' : ''}<b>${esc(v.name)}</b>${v.type ? `<span class="io__type">: ${esc(v.type)}</span>` : ''}`;
+  const head = `<span class="io__kw">${v.kind ?? 'let'}</span> ${v.mut ? '<span class="io__kw">mut</span> ' : ''}<b>${esc(v.name)}</b>${v.type ? `<span class="io__type">: ${esc(v.type)}</span>` : ''}`;
   const val =
     v.value === null
       ? '<span class="io__none">(chưa có)</span>'
@@ -23,13 +24,26 @@ function varHtml(v: IoVar): string {
   if (v.changed) cls.push('is-changed');
   if (v.value === null) cls.push('is-none');
   if (v.shadowed) cls.push('is-shadowed');
-  const tag = v.shadowed ? '<em class="io__tag">bị che</em>' : '';
-  return `<div class="${cls.join(' ')}" data-var="${esc(v.name)}"><div class="io__decl">${head}${tag}</div>${val}</div>`;
+  if (v.gone) cls.push('is-gone');
+  const tag = v.gone ? '<em class="io__tag">hết scope</em>' : v.shadowed ? '<em class="io__tag">bị che</em>' : '';
+  const depth = v.depth ? ` style="--depth:${v.depth}"` : '';
+  if (v.depth) cls.push('is-inner');
+  return `<div class="${cls.join(' ')}"${depth} data-var="${esc(v.name)}"><div class="io__decl">${head}${tag}</div>${val}</div>`;
 }
 
-function termHtml(sc: IoScene): string {
-  if (!sc.term.length) return '<span class="io__idle">(chưa in gì)</span>';
-  return sc.term
+function termLines(sc: IoScene, snippets: Record<string, SnippetData>): IoLine[] {
+  const lines = [...(sc.term ?? [])];
+  if (sc.output) {
+    const out = (snippets[sc.output]?.stdout ?? '').replace(/\n$/, '').split('\n');
+    lines.push(...out.slice(0, sc.upto ?? out.length).map((text) => ({ text })));
+  }
+  return lines;
+}
+
+function termHtml(sc: IoScene, snippets: Record<string, SnippetData>): string {
+  const lines = termLines(sc, snippets);
+  if (!lines.length) return '<span class="io__idle">(chưa in gì)</span>';
+  return lines
     .map((l, k) => {
       const cls = l.input ? 'io__in' : l.err ? 'io__err' : 'io__out';
       return `<span class="io__line ${cls}" style="--k:${k}">${esc(l.text) || ' '}${l.input ? '<i class="io__enter">↵</i>' : ''}</span>`;
@@ -47,7 +61,7 @@ function resultHtml(sc: IoScene): string {
   </div>`;
 }
 
-export function ioScene(stage: HTMLElement): SceneHandle {
+export function ioScene(stage: HTMLElement, snippets: Record<string, SnippetData>): SceneHandle {
   const root = document.createElement('div');
   root.className = 'io';
   root.innerHTML = `
@@ -66,7 +80,7 @@ export function ioScene(stage: HTMLElement): SceneHandle {
   return {
     update(scene: Scene) {
       if (scene.type !== 'io') return;
-      const t = termHtml(scene);
+      const t = termHtml(scene, snippets);
       // Chỉ thay phần đổi để chuyển động không lặp lại ở phần đứng yên
       if (t !== last.term) {
         // Dòng đã có từ trước thì không chạy hiệu ứng hiện ra nữa

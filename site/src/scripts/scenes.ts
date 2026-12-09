@@ -37,7 +37,7 @@ export function createScene(stage: HTMLElement, scene: Scene, snippets: Snippets
             : scene.type === 'cargo'
               ? cargoScene(stage)
               : scene.type === 'io'
-                ? ioScene(stage)
+                ? ioScene(stage, snippets)
                 : scene.type === 'scope'
                   ? scopeScene(stage)
                   : scene.type === 'match'

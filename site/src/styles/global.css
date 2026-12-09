@@ -2583,6 +2583,20 @@ a.rail__lesson:hover {
   text-transform: uppercase;
 }
 
+/* Biến trong khối { } con, và biến đã hết scope */
+.io__var.is-inner {
+  margin-left: calc(var(--depth) * 18px);
+  border-left: 3px solid var(--accent);
+}
+.io__var.is-gone {
+  opacity: 0.35;
+  border-style: dashed;
+  border-left-style: dashed;
+}
+.io__var.is-gone .io__val {
+  text-decoration: line-through;
+}
+
 /* ================= Scene: match (giá trị đi qua từng arm) ================= */
 .mt {
   display: grid;

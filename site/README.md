@@ -32,7 +32,7 @@ Một bước gồm:
 | `body` | 1–3 câu ngắn. Hỗ trợ `` `code` ``, `**đậm**`, `*nghiêng*` |
 | `note` | Ô "Để ý" / "Cẩn thận" / "Mẹo" |
 | `code` | Snippet hiện ở thẻ code và các dòng được làm sáng |
-| `scene` | Trạng thái sân khấu: `pipeline` (main.rs → rustc → file chạy được → terminal), `error` (lỗi/cảnh báo rustc thật, sáng từng phần; `cmd` đổi lệnh trên thanh terminal), `format` (placeholder → giá trị), `cargo` (cây thư mục + terminal chạy lệnh cargo), `io` (chương trình đang chạy: terminal kể cả chữ người dùng gõ, biến trong bộ nhớ, lời gọi và `Result` của nó), `scope` (std, prelude và `use`), `match` (giá trị đi qua từng arm: không khớp / khớp / bỏ qua) |
+| `scene` | Trạng thái sân khấu: `pipeline` (main.rs → rustc → file chạy được → terminal), `error` (lỗi/cảnh báo rustc thật, sáng từng phần; `cmd` đổi lệnh trên thanh terminal), `format` (placeholder → giá trị), `cargo` (cây thư mục + terminal chạy lệnh cargo), `io` (chương trình đang chạy: terminal kể cả chữ người dùng gõ, biến trong bộ nhớ (`let`/`const`, bị che, trong khối con, hết scope), lời gọi và `Result` của nó; `output` + `upto` lấy stdout thật của snippet thay vì viết tay), `scope` (std, prelude và `use`), `match` (giá trị đi qua từng arm: không khớp / khớp / bỏ qua) |
 | `facts` | Bảng thông tin nhỏ (tuỳ chọn) |
 
 Cảnh mới: thêm kiểu vào `Scene` trong `types.ts` và hàm dựng trong `src/scripts/scenes.ts`.

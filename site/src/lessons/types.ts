@@ -100,8 +100,12 @@ export type Scene =
   | {
       /** Chương trình đang chạy: terminal bên trái, biến trong bộ nhớ bên phải, lời gọi ở giữa */
       type: 'io';
-      /** Những gì terminal đang hiện (output thật, chạy trên máy) */
-      term: IoLine[];
+      /** Những gì terminal đang hiện, viết tay (output thật chạy trên máy, vd khi có gõ phím) */
+      term?: IoLine[];
+      /** Snippet có stdout hiện tiếp trong terminal (output thật từ Playground) */
+      output?: string;
+      /** Chỉ hiện tới dòng thứ mấy của stdout (chương trình mới chạy tới đó). Mặc định: hết. */
+      upto?: number;
       vars?: IoVar[];
       /** Lời gọi đang chạy, hiện giữa terminal và biến, vd "read_line(&mut guess)" */
       call?: string;
@@ -184,6 +188,12 @@ export interface IoVar {
   changed?: true;
   /** Đã bị một biến mới cùng tên che (shadowing) */
   shadowed?: true;
+  /** Hằng số khai báo bằng `const` (mặc định là biến `let`) */
+  kind?: 'let' | 'const';
+  /** Nằm trong mấy lớp khối `{ }` con (0 = thân hàm) */
+  depth?: number;
+  /** Khối chứa nó đã kết thúc: biến không còn nữa */
+  gone?: true;
 }
 
 /** Một lệnh trong cảnh terminal của Cargo */

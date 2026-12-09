@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0384]: cannot assign twice to immutable variable `lives`\n --> src/main.rs:5:5\n  |\n2 |     let lives = 3;\n  |         ----- first assignment to `lives`\n...\n5 |     lives = lives - 1;\n  |     ^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut lives = 3;\n  |         +++\n\nerror[E0384]: cannot assign twice to immutable variable `lives`\n --> src/main.rs:8:5\n  |\n2 |     let lives = 3;\n  |         ----- first assignment to `lives`\n...\n8 |     lives = lives - 1;\n  |     ^^^^^^^^^^^^^^^^^ cannot assign twice to immutable variable\n  |\nhelp: consider making this binding mutable\n  |\n2 |     let mut lives = 3;\n  |         +++\n\nFor more information about this error, try `rustc --explain E0384`.\nerror: could not compile `playground` (bin \"playground\") due to 2 previous errors\n",
+  "exitDetail": "Exited with status 101"
+}
