@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0499]: cannot borrow `score` as mutable more than once at a time\n --> src/main.rs:5:13\n  |\n4 |     let a = &mut score;\n  |             ---------- first mutable borrow occurs here\n5 |     let b = &mut score;\n  |             ^^^^^^^^^^ second mutable borrow occurs here\n6 |     a.push_str(\"0\");\n  |     - first borrow later used here\n\nFor more information about this error, try `rustc --explain E0499`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

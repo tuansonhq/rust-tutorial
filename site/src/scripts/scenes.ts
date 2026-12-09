@@ -3,6 +3,7 @@
 import type { ErrorPart, PipelineLink, PipelineNode, Scene } from '@/lessons/types';
 import { cargoScene } from './cargo-scene';
 import { challengeScene, type ChallengeContext } from './challenge-scene';
+import { borrowsScene } from './borrow-scene';
 import { branchScene } from './branch-scene';
 import { commentsScene } from './comments-scene';
 import { boxesScene } from './compound-scene';
@@ -70,7 +71,9 @@ export function createScene(stage: HTMLElement, scene: Scene, snippets: Snippets
                                       ? loopScene(stage, snippets)
                                       : scene.type === 'memory'
                                         ? memoryScene(stage, snippets)
-                                        : challengeScene(stage, snippets, ctx);
+                                        : scene.type === 'borrows'
+                                          ? borrowsScene(stage, snippets)
+                                          : challengeScene(stage, snippets, ctx);
   stage.dataset.scene = scene.type;
   requestAnimationFrame(() => handle.update(scene, true));
   return handle;

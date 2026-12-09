@@ -221,6 +221,27 @@ export type Scene =
       upto?: number;
     }
   | {
+      /**
+       * Các reference tới cùng một giá trị theo từng dòng code: mỗi reference một cột, thanh dọc chạy từ chỗ
+       * tạo ra nó tới lần dùng cuối. Dưới cùng là luật mượn tính ở dòng đang xét: một `&mut`, hoặc nhiều `&`.
+       */
+      type: 'borrows';
+      /** Snippet lấy code từng dòng */
+      snippet: string;
+      /** Dòng đầu và dòng cuối hiện ra (đếm như code.lines, sau dòng // @expect) */
+      lines: [number, number];
+      /** Giá trị được mượn, vd "s: String" */
+      owner: string;
+      refs: BorrowRef[];
+      /** Dòng đang xét: luật mượn được kiểm tra ở dòng này */
+      at?: number;
+      /** Dòng compiler báo lỗi */
+      error?: number;
+      event?: string;
+      /** Snippet có stdout hiện bên dưới */
+      output?: string;
+    }
+  | {
       /** Vòng lặp đang chạy: đầu vòng lặp, đang ở vòng thứ mấy, điều kiện/phần tử của vòng này, break/continue */
       type: 'loop';
       /** Đầu vòng lặp, vd "loop", "while number != 0", "for element in a" */
@@ -283,6 +304,14 @@ export type Scene =
       question: string;
       options: QuizOption[];
     };
+
+/** Một reference trong cảnh "borrows": sống từ dòng `from` (tạo ra) tới dòng `to` (dùng lần cuối) */
+export interface BorrowRef {
+  name: string;
+  mut?: true;
+  from: number;
+  to: number;
+}
 
 /** Một khung trong ngăn xếp lời gọi của cảnh "calls" */
 export interface CallFrame {

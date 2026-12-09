@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0502]: cannot borrow `s` as mutable because it is also borrowed as immutable\n --> src/main.rs:6:14\n  |\n4 |     let r1 = &s; // không sao\n  |              -- immutable borrow occurs here\n5 |     let r2 = &s; // không sao\n6 |     let r3 = &mut s; // RẮC RỐI LỚN\n  |              ^^^^^^ mutable borrow occurs here\n7 |\n8 |     println!(\"{r1}, {r2}, and {r3}\");\n  |                -- immutable borrow later used here\n\nFor more information about this error, try `rustc --explain E0502`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}
