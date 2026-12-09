@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "32°F = 0°C\n212°F = 100°C\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.53s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}

@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "Ngày thứ nhất, người thương tặng tôi:\n  một chú chim đa đa\nNgày thứ hai, người thương tặng tôi:\n  hai chú chim gáy\n  một chú chim đa đa\nNgày thứ ba, người thương tặng tôi:\n  ba cô gà mái\n  hai chú chim gáy\n  một chú chim đa đa\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.53s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}
