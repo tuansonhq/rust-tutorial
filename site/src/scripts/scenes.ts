@@ -9,6 +9,7 @@ import { errorLinesHtml, esc } from './error-view';
 import { ioScene, matchScene, scopeScene } from './io-scene';
 import { bitsScene, intsScene } from './num-scene';
 import type { SnippetData } from './player';
+import { roadmapScene } from './roadmap-scene';
 import { quizScene, type QuizContext } from './quiz-scene';
 
 export interface SceneHandle {
@@ -55,7 +56,9 @@ export function createScene(stage: HTMLElement, scene: Scene, snippets: Snippets
                             ? callsScene(stage, snippets)
                             : scene.type === 'expr'
                               ? exprScene(stage)
-                              : challengeScene(stage, snippets, ctx);
+                              : scene.type === 'roadmap'
+                                ? roadmapScene(stage)
+                                : challengeScene(stage, snippets, ctx);
   stage.dataset.scene = scene.type;
   requestAnimationFrame(() => handle.update(scene, true));
   return handle;

@@ -3413,6 +3413,63 @@ a.rail__lesson:hover {
   }
 }
 
+/* Cảnh roadmap: các chương của khoá học */
+.rm {
+  width: min(100%, 860px);
+  margin-block: auto;
+}
+.rm__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rm__ch {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 8px;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  transition: opacity 0.35s, border-color 0.35s, background 0.35s, transform 0.35s;
+}
+.rm__num {
+  grid-row: span 2;
+  color: var(--faint);
+  font: 800 0.8rem var(--font-mono);
+}
+.rm__title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.rm__meta {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+.rm__ch.is-project .rm__meta b {
+  color: var(--accent-ink);
+}
+.rm.has-focus .rm__ch:not(.is-on) {
+  opacity: 0.35;
+}
+.rm__ch.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+.rm__ch.is-on .rm__num {
+  color: var(--accent);
+}
+@container (max-width: 560px) {
+  .rm__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @container (max-width: 640px) {
   .mt__arms {
     padding-left: 0;

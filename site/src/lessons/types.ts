@@ -204,6 +204,12 @@ export type Scene =
       marks: ExprMark[];
     }
   | {
+      /** Lộ trình khoá học: các chương lấy từ curriculum, chương dự án có nhãn riêng */
+      type: 'roadmap';
+      /** Số chương đang được nói tới; các chương khác mờ đi */
+      focus?: number[];
+    }
+  | {
       /** Một câu trắc nghiệm (sinh từ LessonDef.quiz, không viết tay trong steps) */
       type: 'quiz';
       /** Khoá duy nhất trong bài, vd "q2" */
