@@ -149,8 +149,9 @@ export function memoryScene(stage: HTMLElement, snippets: Record<string, Snippet
           const target = body.querySelector<HTMLElement>(`[data-var-id="${CSS.escape(p.to)}"]`);
           if (!target) return '';
           const b = target.getBoundingClientRect();
+          // Cắm vào ngang tên biến (phần trên của hàng), tránh chấm ptr của chính biến đó ở góc dưới
           const x2 = b.right - base.left + 2;
-          const y2 = b.top + b.height / 2 - base.top;
+          const y2 = b.top + Math.min(14, b.height / 2) - base.top;
           const bend = Math.max(x1, x2) + 46;
           d = `M${x1},${y1} C${bend},${y1} ${bend},${y2} ${x2},${y2}`;
         }

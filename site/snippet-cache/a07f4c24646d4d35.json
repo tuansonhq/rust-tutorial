@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0308]: mismatched types\n --> src/main.rs:4:32\n  |\n4 |     let len = calculate_length(&s1);\n  |               ---------------- ^^^ expected `String`, found `&String`\n  |               |\n  |               arguments to this function are incorrect\n  |\nnote: function defined here\n --> src/main.rs:9:4\n  |\n9 | fn calculate_length(s: String) -> usize {\n  |    ^^^^^^^^^^^^^^^^ ---------\nhelp: consider removing the borrow\n  |\n4 -     let len = calculate_length(&s1);\n4 +     let len = calculate_length(s1);\n  |\n\nFor more information about this error, try `rustc --explain E0308`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

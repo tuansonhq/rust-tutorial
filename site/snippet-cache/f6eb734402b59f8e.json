@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0382]: borrow of moved value: `word`\n --> src/main.rs:6:21\n  |\n2 |     let word = String::from(\"Rust\");\n  |         ---- move occurs because `word` has type `String`, which does not implement the `Copy` trait\n3 |\n4 |     print_twice(word);\n  |                 ---- value moved here\n5 |\n6 |     println!(\"Còn: {word}\");\n  |                     ^^^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `print_twice` to borrow instead if owning the value isn't necessary\n --> src/main.rs:9:19\n  |\n9 | fn print_twice(s: String) {\n  |    -----------    ^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n4 |     print_twice(word.clone());\n  |                     ++++++++\n\nFor more information about this error, try `rustc --explain E0382`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}
