@@ -3470,6 +3470,78 @@ a.rail__lesson:hover {
   }
 }
 
+/* Cảnh comments: code bạn viết và code compiler thấy */
+.cm {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 900px);
+  margin-block: auto;
+}
+.cm__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.cm__pane {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  overflow: hidden;
+}
+.cm__head {
+  padding: 0.4rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cm__code {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  font: 0.8rem/1.65 var(--font-mono);
+  overflow-x: auto;
+}
+.cm__c {
+  border-radius: 3px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-style: italic;
+  animation: step-in 0.4s ease;
+}
+.cm__gone {
+  background: repeating-linear-gradient(-45deg, transparent 0 4px, var(--line) 4px 5px);
+}
+.cm__arrow {
+  color: var(--faint);
+  font-size: 1.4rem;
+}
+.cm__out {
+  justify-self: center;
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  background: var(--term-bg);
+  color: var(--term-text);
+  font: 0.82rem/1.55 var(--font-mono);
+  white-space: pre-wrap;
+}
+@container (max-width: 640px) {
+  .cm__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cm__arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+
 @container (max-width: 640px) {
   .mt__arms {
     padding-left: 0;

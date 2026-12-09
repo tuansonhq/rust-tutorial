@@ -204,6 +204,13 @@ export type Scene =
       marks: ExprMark[];
     }
   | {
+      /** Comment: code bạn viết (comment được tô) cạnh code compiler thực sự nhìn thấy (comment đã bị bỏ) */
+      type: 'comments';
+      snippet: string;
+      /** Hiện stdout thật của snippet bên dưới */
+      run?: true;
+    }
+  | {
       /** Lộ trình khoá học: các chương lấy từ curriculum, chương dự án có nhãn riêng */
       type: 'roadmap';
       /** Số chương đang được nói tới; các chương khác mờ đi */
