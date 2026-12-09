@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "sum = 15\ndifference = 91.2\nproduct = 120\nquotient = 1.7608695652173911\ntruncated = -1\nremainder = 3\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.51s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}

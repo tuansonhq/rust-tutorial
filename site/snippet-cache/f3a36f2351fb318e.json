@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "decimal = 98222\nhex = 255\noctal = 63\nbinary = 240\nbyte = 65\ntyped = 57\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.51s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}

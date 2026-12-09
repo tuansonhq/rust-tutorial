@@ -25,10 +25,13 @@ function varHtml(v: IoVar): string {
   if (v.value === null) cls.push('is-none');
   if (v.shadowed) cls.push('is-shadowed');
   if (v.gone) cls.push('is-gone');
+  const bytes = v.bytes
+    ? `<span class="io__bytes" title="${v.bytes} byte">${'<i></i>'.repeat(v.bytes)}<small>${v.bytes} byte</small></span>`
+    : '';
   const tag = v.gone ? '<em class="io__tag">hết scope</em>' : v.shadowed ? '<em class="io__tag">bị che</em>' : '';
   const depth = v.depth ? ` style="--depth:${v.depth}"` : '';
   if (v.depth) cls.push('is-inner');
-  return `<div class="${cls.join(' ')}"${depth} data-var="${esc(v.name)}"><div class="io__decl">${head}${tag}</div>${val}</div>`;
+  return `<div class="${cls.join(' ')}"${depth} data-var="${esc(v.name)}"><div class="io__decl">${head}${tag}</div>${val}${bytes}</div>`;
 }
 
 function termLines(sc: IoScene, snippets: Record<string, SnippetData>): IoLine[] {
@@ -36,6 +39,7 @@ function termLines(sc: IoScene, snippets: Record<string, SnippetData>): IoLine[]
   if (sc.output) {
     const out = (snippets[sc.output]?.stdout ?? '').replace(/\n$/, '').split('\n');
     lines.push(...out.slice(0, sc.upto ?? out.length).map((text) => ({ text })));
+    if (sc.panic) lines.push(...(snippets[sc.output]?.errorLines ?? []).map((l) => ({ text: l.text, err: true as const })));
   }
   return lines;
 }

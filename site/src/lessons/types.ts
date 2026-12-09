@@ -106,6 +106,8 @@ export type Scene =
       output?: string;
       /** Chỉ hiện tới dòng thứ mấy của stdout (chương trình mới chạy tới đó). Mặc định: hết. */
       upto?: number;
+      /** Snippet `output` là @expect panics: in tiếp stderr thật (thông báo panic) sau stdout */
+      panic?: true;
       vars?: IoVar[];
       /** Lời gọi đang chạy, hiện giữa terminal và biến, vd "read_line(&mut guess)" */
       call?: string;
@@ -141,6 +143,27 @@ export type Scene =
       used: string[];
     }
   | {
+      /** Bảng các kiểu số nguyên i8…i128, u8…u128, isize/usize; kiểu được nói tới sáng lên */
+      type: 'ints';
+      /** Kiểu đang nói tới, vd ['u8', 'i8']. Rỗng/không có: cả bảng sáng như nhau. */
+      focus?: IntType[];
+      /** Hiện khoảng giá trị MIN … MAX của các kiểu trong focus */
+      ranges?: true;
+    }
+  | {
+      /** Một số nguyên 8 bit: từng bit, giá trị, vị trí trong khoảng MIN … MAX của kiểu */
+      type: 'bits';
+      ty: 'u8' | 'i8';
+      /** Giá trị nằm trong 8 bit (u8: 0…255, i8: −128…127) */
+      value: number;
+      /** Phép tính hay literal cho ra giá trị, vd "255 + 1", "0b1111_0000" */
+      expr?: string;
+      /** Kết quả thật cần bit thứ 9: hiện bit đó bên ngoài, không có chỗ chứa */
+      carry?: true;
+      /** Kết luận của bước, hiện dưới các bit. Hỗ trợ `code`. */
+      outcome?: { kind: 'ok' | 'bad' | 'warn'; text: string };
+    }
+  | {
       /** Một câu trắc nghiệm (sinh từ LessonDef.quiz, không viết tay trong steps) */
       type: 'quiz';
       /** Khoá duy nhất trong bài, vd "q2" */
@@ -150,6 +173,10 @@ export type Scene =
       question: string;
       options: QuizOption[];
     };
+
+export type IntType =
+  | 'i8' | 'i16' | 'i32' | 'i64' | 'i128' | 'isize'
+  | 'u8' | 'u16' | 'u32' | 'u64' | 'u128' | 'usize';
 
 /** Một file hiện ở thẻ code */
 export interface SnippetDef {
@@ -194,6 +221,8 @@ export interface IoVar {
   depth?: number;
   /** Khối chứa nó đã kết thúc: biến không còn nữa */
   gone?: true;
+  /** Số byte giá trị chiếm trong bộ nhớ: vẽ thành từng ô nhỏ */
+  bytes?: number;
 }
 
 /** Một lệnh trong cảnh terminal của Cargo */

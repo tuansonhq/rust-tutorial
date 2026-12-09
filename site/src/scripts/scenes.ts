@@ -5,6 +5,7 @@ import { cargoScene } from './cargo-scene';
 import { challengeScene, type ChallengeContext } from './challenge-scene';
 import { errorLinesHtml, esc } from './error-view';
 import { ioScene, matchScene, scopeScene } from './io-scene';
+import { bitsScene, intsScene } from './num-scene';
 import type { SnippetData } from './player';
 import { quizScene, type QuizContext } from './quiz-scene';
 
@@ -42,7 +43,11 @@ export function createScene(stage: HTMLElement, scene: Scene, snippets: Snippets
                   ? scopeScene(stage)
                   : scene.type === 'match'
                     ? matchScene(stage)
-                    : challengeScene(stage, snippets, ctx);
+                    : scene.type === 'ints'
+                      ? intsScene(stage)
+                      : scene.type === 'bits'
+                        ? bitsScene(stage)
+                        : challengeScene(stage, snippets, ctx);
   stage.dataset.scene = scene.type;
   requestAnimationFrame(() => handle.update(scene, true));
   return handle;

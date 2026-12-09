@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "Lên cấp 254\nLên cấp 255\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.51s\n     Running `target/debug/playground`\n\nthread 'main' (13) panicked at src/main.rs:5:9:\nattempt to add with overflow\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+  "exitDetail": "Exited with status 101"
+}
