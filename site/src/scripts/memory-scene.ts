@@ -21,7 +21,7 @@ const varId = (v: MemVar): string => v.id ?? v.name;
 function fieldHtml(label: string, inner: string): string {
   return `<span class="mm__f"><small>${label}</small>${inner}</span>`;
 }
-// Ô ptr, len, cap xếp dọc như hình trong Rust Book; chấm của ptr nằm sát mép phải để mũi tên đi ra ngoài
+// Ô len, cap, ptr xếp thành một hàng, ptr ở cuối: chấm nằm sát mép phải để mũi tên đi ra ngoài
 // mà không cắt qua chữ
 
 function varHtml(v: MemVar): string {
@@ -34,9 +34,9 @@ function varHtml(v: MemVar): string {
   let body = '';
   if (v.ptr) {
     const p = v.ptr;
-    body = `<div class="mm__fields">${fieldHtml('ptr', `<i class="mm__dot" data-from="${esc(varId(v))}"></i>`)}${
-      p.len !== undefined ? fieldHtml('len', `<code>${p.len}</code>`) : ''
-    }${p.cap !== undefined ? fieldHtml('cap', `<code>${p.cap}</code>`) : ''}</div>`;
+    body = `<div class="mm__fields">${p.len !== undefined ? fieldHtml('len', `<code>${p.len}</code>`) : ''}${
+      p.cap !== undefined ? fieldHtml('cap', `<code>${p.cap}</code>`) : ''
+    }${fieldHtml('ptr', `<i class="mm__dot" data-from="${esc(varId(v))}"></i>`)}</div>`;
   } else {
     body = v.value !== undefined ? `<code class="mm__val">${esc(v.value)}</code>` : '<span class="io__none">(chưa có)</span>';
   }
@@ -82,7 +82,8 @@ function pointers(sc: MemoryScene): { from: string; to: string; offset: number; 
   const freed = new Set([...(sc.heap ?? []), ...(sc.binary ?? [])].filter((b) => b.state === 'freed').map((b) => b.id));
   return sc.stack.flatMap((f) =>
     f.vars
-      .filter((v) => v.ptr)
+      // Biến đã move không còn dùng con trỏ của nó nữa: không vẽ, cho đỡ rối
+      .filter((v) => v.ptr && v.state !== 'moved')
       .map((v) => ({
         from: varId(v),
         to: v.ptr!.to,

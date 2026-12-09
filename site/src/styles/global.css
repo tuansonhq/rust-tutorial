@@ -3745,7 +3745,7 @@ a.rail__lesson:hover {
 }
 .mm__body {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas: 'event event' 'stack right';
   align-items: start;
   column-gap: 52px;
@@ -3859,38 +3859,37 @@ a.rail__lesson:hover {
   color: var(--ok);
 }
 .mm__fields {
-  display: grid;
+  display: flex;
   margin-left: auto;
   border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--panel-2);
 }
 .mm__f {
-  display: grid;
-  grid-template-columns: 2.1rem 2rem;
+  display: flex;
   align-items: center;
-  min-height: 1.4rem;
+  gap: 0.3rem;
+  padding: 0.15rem 0.4rem;
 }
 .mm__f + .mm__f {
-  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 .mm__f small {
-  padding-left: 0.35rem;
   color: var(--faint);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
 }
 .mm__f code {
-  justify-self: end;
-  padding-right: 0.45rem;
   font-weight: 800;
 }
 .mm__dot {
-  justify-self: end;
   width: 0.6rem;
   height: 0.6rem;
-  margin-right: 0.4rem;
   border-radius: 50%;
   background: var(--accent);
+}
+.mm__var.is-moved .mm__dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--faint);
 }
 .mm__val {
   padding: 0.1rem 0.5rem;
@@ -3922,7 +3921,7 @@ a.rail__lesson:hover {
 .mm__cell {
   display: grid;
   justify-items: center;
-  min-width: 1.6rem;
+  min-width: 1.45rem;
   margin-right: -1px;
   padding: 0.1rem 0.25rem 0.25rem;
   border: 1px solid var(--line);

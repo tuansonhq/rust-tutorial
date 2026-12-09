@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0308]: mismatched types\n  --> src/main.rs:12:6\n   |\n12 |     (length, s)\n   |      ^^^^^^ expected `String`, found `usize`\n   |\nhelp: try using a conversion method\n   |\n12 |     (length.to_string(), s)\n   |            ++++++++++++\n\nerror[E0308]: mismatched types\n  --> src/main.rs:12:14\n   |\n12 |     (length, s)\n   |              ^ expected `usize`, found `String`\n\nFor more information about this error, try `rustc --explain E0308`.\nerror: could not compile `playground` (bin \"playground\") due to 2 previous errors\n",
+  "exitDetail": "Exited with status 101"
+}

@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0382]: borrow of moved value: `s1`\n --> src/main.rs:6:17\n  |\n2 |     let s1 = String::from(\"ownership\");\n  |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait\n3 |\n4 |     let len = calculate_length(s1);\n  |                                -- value moved here\n5 |\n6 |     println!(\"'{s1}' dài {len} byte\");\n  |                 ^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `calculate_length` to borrow instead if owning the value isn't necessary\n --> src/main.rs:9:24\n  |\n9 | fn calculate_length(s: String) -> usize {\n  |    ----------------    ^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n4 |     let len = calculate_length(s1.clone());\n  |                                  ++++++++\n\nFor more information about this error, try `rustc --explain E0382`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}
