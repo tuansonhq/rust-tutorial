@@ -164,6 +164,27 @@ export type Scene =
       outcome?: { kind: 'ok' | 'bad' | 'warn'; text: string };
     }
   | {
+      /** Tuple hoặc array: dãy ô có vị trí, ô đang được lấy ra sáng lên, biến nhận giá trị hiện dưới ô */
+      type: 'boxes';
+      kind: 'tuple' | 'array';
+      name: string;
+      /** Kiểu hiện sau tên, vd "(i32, f64, u8)", "[i32; 5]" */
+      ty?: string;
+      items: BoxItem[];
+      /** Vị trí các ô đang được lấy ra */
+      pick?: number[];
+      /** Cách lấy, vd "tup.1", "a[index]" */
+      access?: string;
+      /** Biến nhận giá trị từ một ô (destructuring, gán) */
+      binds?: { name: string; from: number }[];
+      /** Vị trí nằm ngoài array (index out of bounds): hiện một ô không tồn tại */
+      outside?: number;
+      /** Snippet có stdout hiện ở terminal nhỏ bên dưới */
+      output?: string;
+      /** Kết luận của bước. Hỗ trợ `code`. */
+      outcome?: { kind: 'ok' | 'bad' | 'warn'; text: string };
+    }
+  | {
       /** Một câu trắc nghiệm (sinh từ LessonDef.quiz, không viết tay trong steps) */
       type: 'quiz';
       /** Khoá duy nhất trong bài, vd "q2" */
@@ -173,6 +194,14 @@ export type Scene =
       question: string;
       options: QuizOption[];
     };
+
+/** Một ô của tuple/array trong cảnh "boxes" */
+export interface BoxItem {
+  /** Giá trị viết như trong code, vd `500`, `"Tháng 1"` */
+  value: string;
+  /** Kiểu riêng của ô (tuple); array dùng chung một kiểu nên thường bỏ trống */
+  type?: string;
+}
 
 export type IntType =
   | 'i8' | 'i16' | 'i32' | 'i64' | 'i128' | 'isize'

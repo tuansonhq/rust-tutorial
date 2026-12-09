@@ -3008,6 +3008,201 @@ a.rail__lesson:hover {
   }
 }
 
+/* Cảnh boxes: tuple / array */
+.bx {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(100%, 680px);
+  margin-block: auto;
+}
+.bx__head code {
+  font: 0.95rem var(--font-mono);
+}
+.bx__kw {
+  color: var(--accent);
+  font-weight: 800;
+}
+.bx__type {
+  color: var(--muted);
+}
+.bx__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+.bx__br {
+  align-self: center;
+  margin-top: -1.4rem;
+  color: var(--faint);
+  font: 300 2.6rem/1 var(--font-mono);
+}
+.bx__slots {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
+  max-width: calc(100% - 4rem);
+}
+.bx__slots--tuple {
+  gap: 8px;
+}
+.bx__slot {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  min-width: 64px;
+  transition: transform 0.35s;
+}
+.bx__idx {
+  color: var(--muted);
+  font: 700 0.72rem var(--font-mono);
+}
+.bx__val {
+  box-sizing: border-box;
+  min-width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font: 800 0.95rem var(--font-mono);
+  text-align: center;
+  white-space: nowrap;
+  transition: background 0.35s, border-color 0.35s, opacity 0.35s;
+}
+.bx__slots--tuple .bx__val {
+  border-radius: 8px;
+}
+/* Array: các ô nằm liền nhau như một khối bộ nhớ */
+.bx__slots--array .bx__slot + .bx__slot .bx__val {
+  border-left-width: 0;
+}
+.bx__slots--array .bx__slot:first-child .bx__val {
+  border-radius: 8px 0 0 8px;
+}
+.bx__slots--array .bx__slot:last-child .bx__val {
+  border-radius: 0 8px 8px 0;
+}
+.bx__ty {
+  color: var(--faint);
+  font: 0.7rem var(--font-mono);
+}
+.bx.has-pick .bx__slot:not(.is-pick) .bx__val {
+  opacity: 0.45;
+}
+.bx__slot.is-pick {
+  transform: translateY(-4px);
+}
+.bx__slot.is-pick .bx__val {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.bx__slot.is-pick .bx__idx {
+  color: var(--accent);
+}
+.bx__bind {
+  display: grid;
+  justify-items: center;
+}
+.bx__bind:empty {
+  display: none;
+}
+.bx__bind i {
+  color: var(--accent);
+  font-style: normal;
+  line-height: 1.2;
+}
+.bx__bind code {
+  padding: 0.15rem 0.5rem;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 0.78rem var(--font-mono);
+  animation: step-in 0.3s ease;
+}
+.bx__gap {
+  align-self: center;
+  color: var(--faint);
+  font: 700 1.1rem var(--font-mono);
+}
+.bx__slot--ghost .bx__val {
+  border: 1px dashed var(--bad);
+  border-radius: 8px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  animation: step-in 0.35s ease;
+}
+.bx__slot--ghost .bx__idx {
+  color: var(--bad);
+}
+.bx__empty {
+  align-self: center;
+  color: var(--faint);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+.bx__access:empty,
+.bx__out:empty,
+.bx__outcome:empty {
+  display: none;
+}
+.bx__access code {
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+  background: var(--panel-2);
+  font: 800 0.9rem var(--font-mono);
+}
+.bx__out {
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  background: var(--term-bg);
+  color: var(--term-text);
+  font: 0.82rem/1.55 var(--font-mono);
+  white-space: pre-wrap;
+  animation: type-in 0.35s both;
+}
+.bx__outcome {
+  max-width: 100%;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  text-align: center;
+  animation: step-in 0.3s ease;
+}
+.bx__outcome.is-ok {
+  border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+  background: var(--ok-soft);
+}
+.bx__outcome.is-bad {
+  border-color: color-mix(in srgb, var(--bad) 40%, transparent);
+  background: var(--bad-soft);
+}
+.bx__outcome.is-warn {
+  border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+  background: var(--warn-soft);
+}
+@container (max-width: 560px) {
+  .bx__slot {
+    min-width: 48px;
+  }
+  .bx__val {
+    padding: 0.5rem 0.45rem;
+    font-size: 0.82rem;
+  }
+  .bx__br {
+    font-size: 1.8rem;
+  }
+}
+
 @container (max-width: 640px) {
   .mt__arms {
     padding-left: 0;

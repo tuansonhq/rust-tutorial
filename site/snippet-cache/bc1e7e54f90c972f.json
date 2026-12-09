@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0277]: the type `[{integer}]` cannot be indexed by `i32`\n   --> src/main.rs:4:22\n    |\n  4 |     println!(\"{}\", a[i]);\n    |                      ^ slice indices are of type `usize` or ranges of `usize`\n    |\n    = help: the trait `SliceIndex<[{integer}]>` is not implemented for `i32`\nhelp: `usize` implements trait `SliceIndex<T>`\n   --> /playground/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:179:1\n    |\n179 | const unsafe impl<T> SliceIndex<[T]> for usize {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<[T]>`\n    |\n   ::: /playground/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/bstr/traits.rs:201:1\n    |\n201 | unsafe impl SliceIndex<ByteStr> for usize {\n    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `SliceIndex<ByteStr>`\n    = note: required for `[{integer}]` to implement `Index<i32>`\n\nFor more information about this error, try `rustc --explain E0277`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}
