@@ -769,6 +769,9 @@ a.rail__lesson:hover {
   font-size: 0.86rem;
   line-height: 1.7;
   overflow-x: auto;
+  /* Code dài cuộn trong thẻ, để thẻ bước phía trên luôn còn trên màn hình */
+  max-height: 46vh;
+  overflow-y: auto;
   counter-reset: ln;
 }
 .codecard__body .shiki,
@@ -2557,6 +2560,167 @@ a.rail__lesson:hover {
 }
 .stage[data-scene='io'],
 .stage[data-scene='scope'] {
+  place-items: center;
+}
+
+/* Biến bị che (shadowing) trong cảnh io */
+.io__var.is-shadowed {
+  opacity: 0.5;
+  border-style: dashed;
+}
+.io__var.is-shadowed .io__val {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.io__tag {
+  margin-left: 0.5em;
+  padding: 0 0.4rem;
+  border-radius: 99px;
+  background: var(--panel);
+  color: var(--muted);
+  font: 700 0.62rem/1.6 var(--font-sans);
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+/* ================= Scene: match (giá trị đi qua từng arm) ================= */
+.mt {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 640px);
+  margin-block: auto;
+}
+.mt__given {
+  justify-self: start;
+  padding: 0.2rem 0.7rem;
+  border-radius: 99px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font: 0.8rem/1.6 var(--font-mono);
+}
+.mt__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  font: 0.86rem/1.5 var(--font-mono);
+}
+.mt__kw {
+  color: var(--accent);
+  font-weight: 800;
+}
+.mt__eq {
+  color: var(--faint);
+}
+.mt__value {
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 800;
+}
+.mt__arms {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 1.2rem;
+  list-style: none;
+}
+.mt__arm {
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font: 0.84rem/1.5 var(--font-mono);
+  transition: opacity 0.35s, background 0.35s, border-color 0.35s, transform 0.35s;
+}
+.mt__pat {
+  font-weight: 700;
+}
+.mt__fat {
+  color: var(--faint);
+}
+.mt__code {
+  overflow-wrap: anywhere;
+}
+.mt__mark {
+  font: 700 0.7rem/1.4 var(--font-sans);
+  white-space: nowrap;
+}
+.mt__arm.is-current {
+  transform: translateX(-6px);
+}
+.mt__arm.is-miss {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.mt__arm.is-miss .mt__pat {
+  text-decoration: line-through;
+}
+.mt__arm.is-miss .mt__mark {
+  color: var(--bad);
+}
+.mt__arm.is-match {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.mt__arm.is-match .mt__mark {
+  color: var(--ok);
+}
+.mt__arm.is-skip {
+  opacity: 0.35;
+}
+.mt__arm.is-skip .mt__mark {
+  color: var(--faint);
+}
+.mt__out {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.2rem;
+}
+.mt__out span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mt__out code {
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: var(--term-bg);
+  color: var(--term-text);
+  font: 700 0.86rem/1.5 var(--font-mono);
+  animation: type-in 0.35s both;
+}
+@container (max-width: 640px) {
+  .mt__arms {
+    padding-left: 0;
+  }
+  .mt__arm {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .mt__fat {
+    display: none;
+  }
+  .mt__code {
+    grid-column: 1;
+  }
+  .mt__mark {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+.stage[data-scene='match'] {
   place-items: center;
 }
 

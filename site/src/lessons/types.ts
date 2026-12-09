@@ -107,8 +107,25 @@ export type Scene =
       call?: string;
       /** Chiều dữ liệu của lời gọi: 'in' = từ bàn phím vào biến, 'out' = từ biến ra terminal */
       flow?: 'in' | 'out';
-      /** Lời gọi trả về Result gì, và `.expect` làm gì với nó */
-      result?: { value: string; ok: boolean; then: string };
+      /** Lời gọi trả về gì (vd `Ok(2)`), và bước xử lý tiếp (mặc định `.expect(…)`) cho ra gì */
+      result?: { value: string; ok: boolean; then: string; via?: string };
+    }
+  | {
+      /** match: giá trị đi qua từng arm từ trên xuống, dừng ở arm đầu tiên khớp */
+      type: 'match';
+      /** Dữ liệu đầu vào, vd "guess = 50, secret_number = 38" */
+      given?: string;
+      /** Biểu thức đưa vào match, vd "guess.cmp(&secret_number)" */
+      expr: string;
+      /** Giá trị của biểu thức, vd "Ordering::Greater" */
+      value: string;
+      arms: MatchArm[];
+      /** Đã so tới arm thứ mấy (0 = chưa so arm nào) */
+      checked: number;
+      /** Arm khớp (đếm từ 0), phải nằm trong số arm đã so */
+      matched?: number;
+      /** Kết quả của arm khớp, vd dòng in ra "Lớn quá!" (không phải tên snippet) */
+      shows?: string;
     }
   | {
       /** Thư viện chuẩn std: phần prelude tự có sẵn, phần khác phải `use` mới gọi gọn được */
@@ -142,6 +159,11 @@ export interface SnippetDef {
   lang?: 'rust' | 'toml';
 }
 
+export interface MatchArm {
+  pattern: string;
+  code: string;
+}
+
 /** Một dòng trong terminal của cảnh "io" */
 export interface IoLine {
   text: string;
@@ -160,6 +182,8 @@ export interface IoVar {
   value: string | null;
   /** Giá trị vừa đổi ở bước này */
   changed?: true;
+  /** Đã bị một biến mới cùng tên che (shadowing) */
+  shadowed?: true;
 }
 
 /** Một lệnh trong cảnh terminal của Cargo */

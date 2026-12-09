@@ -194,7 +194,7 @@ const payload = {
       </div>
       {
         Object.entries(snippets).map(([key, sn]) => (
-          <div class="codecard__body" data-code={key} data-file={sn.file} data-lang={sn.lang} hidden>
+          <div class="codecard__body" data-code={key} data-file={sn.file} data-lang={sn.lang} data-runnable={String(sn.runnable)} hidden>
             <Fragment set:html={sn.codeHtml} />
           </div>
         ))

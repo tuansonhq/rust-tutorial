@@ -32,7 +32,7 @@ Một bước gồm:
 | `body` | 1–3 câu ngắn. Hỗ trợ `` `code` ``, `**đậm**`, `*nghiêng*` |
 | `note` | Ô "Để ý" / "Cẩn thận" / "Mẹo" |
 | `code` | Snippet hiện ở thẻ code và các dòng được làm sáng |
-| `scene` | Trạng thái sân khấu: `pipeline` (main.rs → rustc → file chạy được → terminal), `error` (lỗi/cảnh báo rustc thật, sáng từng phần; `cmd` đổi lệnh trên thanh terminal), `format` (placeholder → giá trị), `cargo` (cây thư mục + terminal chạy lệnh cargo), `io` (chương trình đang chạy: terminal kể cả chữ người dùng gõ, biến trong bộ nhớ, lời gọi và `Result` của nó), `scope` (std, prelude và `use`) |
+| `scene` | Trạng thái sân khấu: `pipeline` (main.rs → rustc → file chạy được → terminal), `error` (lỗi/cảnh báo rustc thật, sáng từng phần; `cmd` đổi lệnh trên thanh terminal), `format` (placeholder → giá trị), `cargo` (cây thư mục + terminal chạy lệnh cargo), `io` (chương trình đang chạy: terminal kể cả chữ người dùng gõ, biến trong bộ nhớ, lời gọi và `Result` của nó), `scope` (std, prelude và `use`), `match` (giá trị đi qua từng arm: không khớp / khớp / bỏ qua) |
 | `facts` | Bảng thông tin nhỏ (tuỳ chọn) |
 
 Cảnh mới: thêm kiểu vào `Scene` trong `types.ts` và hàm dựng trong `src/scripts/scenes.ts`.
@@ -93,6 +93,7 @@ Dòng đầu file khai báo kết quả mong đợi (bị ẩn khi hiển thị)
 | `// @expect compile_fail` hoặc `// @expect compile_fail E0382` | Không compile (đúng mã lỗi nếu có ghi) |
 | `// @expect panics` | Compile được nhưng panic khi chạy |
 | `// @test` | Chạy bằng `cargo test` |
+| `// @stdin` | Chương trình đọc bàn phím (Playground không nhập được, có thể lặp mãi): chỉ kiểm tra biên dịch, đi với `@expect ok` hoặc `compile_fail`; ẩn nút "Thử sửa", không dùng làm thử thách |
 
 Lúc build, mỗi snippet chạy trên Rust Playground một lần, kết quả lưu trong `snippet-cache/` (**commit thư mục này**).
 Output trên terminal và thông báo lỗi trên sân khấu lấy từ đó, không viết tay. Kết quả khác `@expect` → **build lỗi**

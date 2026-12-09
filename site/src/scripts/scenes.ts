@@ -4,7 +4,7 @@ import type { ErrorPart, PipelineLink, PipelineNode, Scene } from '@/lessons/typ
 import { cargoScene } from './cargo-scene';
 import { challengeScene, type ChallengeContext } from './challenge-scene';
 import { errorLinesHtml, esc } from './error-view';
-import { ioScene, scopeScene } from './io-scene';
+import { ioScene, matchScene, scopeScene } from './io-scene';
 import type { SnippetData } from './player';
 import { quizScene, type QuizContext } from './quiz-scene';
 
@@ -40,7 +40,9 @@ export function createScene(stage: HTMLElement, scene: Scene, snippets: Snippets
                 ? ioScene(stage)
                 : scene.type === 'scope'
                   ? scopeScene(stage)
-                  : challengeScene(stage, snippets, ctx);
+                  : scene.type === 'match'
+                    ? matchScene(stage)
+                    : challengeScene(stage, snippets, ctx);
   stage.dataset.scene = scene.type;
   requestAnimationFrame(() => handle.update(scene, true));
   return handle;

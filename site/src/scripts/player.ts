@@ -4,6 +4,16 @@ import type { ErrorLine } from '@/lib/rustc-error';
 import { saveProgress, readProgress } from './progress';
 import { createScene, type SceneHandle } from './scenes';
 
+/** Code dài: cuộn trong thân thẻ code (không cuộn trang hay cột) để dòng được làm sáng hiện ra. */
+function revealLine(line: HTMLElement): void {
+  const box = line.closest('pre');
+  if (!box || box.scrollHeight <= box.clientHeight) return;
+  const b = box.getBoundingClientRect();
+  const r = line.getBoundingClientRect();
+  if (r.top >= b.top && r.bottom <= b.bottom) return;
+  box.scrollBy({ top: r.top - b.top - box.clientHeight / 4, behavior: 'smooth' });
+}
+
 export interface SnippetData {
   /** Mã nguồn (đã bỏ dòng // @expect), dùng cho ô sửa code */
   code: string;
@@ -119,13 +129,16 @@ export function startPlayer(): void {
       if (!on) continue;
       if (codeFile) codeFile.textContent = el.dataset.file ?? '';
       // Chỉ code Rust mới chạy thử được trong sân chơi
-      if (sandboxBtn) sandboxBtn.hidden = el.dataset.lang !== 'rust';
+      // Không cho thử sửa file không phải Rust, hay chương trình cần gõ phím (Playground không nhập được)
+      if (sandboxBtn) sandboxBtn.hidden = el.dataset.runnable !== 'true';
       const lines = el.querySelectorAll('.line');
       const hl = new Set(step.code?.lines ?? []);
       lines.forEach((ln, k) => {
         ln.classList.toggle('is-hl', hl.has(k + 1));
         ln.classList.toggle('is-dim', hl.size > 0 && !hl.has(k + 1));
       });
+      const first = el.querySelector<HTMLElement>('.line.is-hl');
+      if (first) requestAnimationFrame(() => revealLine(first));
     }
 
     // Sân khấu: giữ cảnh cũ nếu cùng loại để chuyển động mượt

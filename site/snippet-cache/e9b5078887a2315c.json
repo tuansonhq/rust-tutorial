@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0282]: type annotations needed\n  --> src/main.rs:21:9\n   |\n21 |     let guess = guess.trim().parse().expect(\"Hãy gõ một số!\");\n   |         ^^^^^\n...\n25 |     match guess.cmp(&secret_number) {\n   |           ----- type must be known at this point\n   |\nhelp: consider giving `guess` an explicit type\n   |\n21 |     let guess: /* Type */ = guess.trim().parse().expect(\"Hãy gõ một số!\");\n   |              ++++++++++++\n\nFor more information about this error, try `rustc --explain E0282`.\nerror: could not compile `playground` (bin \"playground\" test) due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

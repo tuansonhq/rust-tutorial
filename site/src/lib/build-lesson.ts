@@ -13,6 +13,8 @@ export interface BuiltSnippet {
   code: string;
   codeHtml: string;
   expect: Outcome;
+  /** Chạy thử được trên Playground (nút "Thử sửa", thử thách): code Rust không đọc bàn phím */
+  runnable: boolean;
   stdout: string;
   stderr: string;
   errorLines: ErrorLine[];
@@ -33,6 +35,7 @@ export async function buildSnippets(lesson: LessonDef): Promise<Record<string, B
           defaultColor: false,
         }),
         expect: 'ok',
+        runnable: false,
         stdout: '',
         stderr: '',
         errorLines: [],
@@ -62,7 +65,9 @@ export async function buildSnippets(lesson: LessonDef): Promise<Record<string, B
         defaultColor: false,
       }),
       expect: snip.expect,
-      stdout: result?.stdout ?? '',
+      runnable: !snip.stdin,
+      // Snippet @stdin chỉ được biên dịch, stdout lúc đó là của cargo test, không phải của chương trình
+      stdout: snip.stdin ? '' : (result?.stdout ?? ''),
       stderr,
       errorLines: stderr ? parseRustcError(stderr) : [],
     };
@@ -93,6 +98,8 @@ export async function buildSnippets(lesson: LessonDef): Promise<Record<string, B
       const sol = out[sc.solution];
       const start = out[sc.starter];
       if (sol.expect !== 'ok') throw new Error(`${where}: lời giải "${sc.solution}" phải là @expect ok`);
+      if (!sol.runnable || !start.runnable)
+        throw new Error(`${where}: thử thách chạy thật trên Playground nên không dùng snippet đọc bàn phím (@stdin)`);
       if (sc.hints.length === 0) throw new Error(`${where}: thử thách cần ít nhất một gợi ý`);
       if (start.expect === 'ok' && start.stdout.trimEnd() === sol.stdout.trimEnd())
         throw new Error(`${where}: code ban đầu "${sc.starter}" đã in đúng đáp án, thử thách không còn gì để làm`);

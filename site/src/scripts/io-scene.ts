@@ -22,7 +22,9 @@ function varHtml(v: IoVar): string {
   const cls = ['io__var'];
   if (v.changed) cls.push('is-changed');
   if (v.value === null) cls.push('is-none');
-  return `<div class="${cls.join(' ')}" data-var="${esc(v.name)}"><div class="io__decl">${head}</div>${val}</div>`;
+  if (v.shadowed) cls.push('is-shadowed');
+  const tag = v.shadowed ? '<em class="io__tag">bị che</em>' : '';
+  return `<div class="${cls.join(' ')}" data-var="${esc(v.name)}"><div class="io__decl">${head}${tag}</div>${val}</div>`;
 }
 
 function termHtml(sc: IoScene): string {
@@ -40,7 +42,7 @@ function resultHtml(sc: IoScene): string {
   if (!r) return '';
   return `<div class="io__result ${r.ok ? 'is-ok' : 'is-err'}">
     <span class="io__chip">${esc(r.value)}</span>
-    <span class="io__then">.expect(…) →</span>
+    <span class="io__then">${esc(r.via ?? '.expect(…)')} →</span>
     <span class="io__chip io__chip--then">${esc(r.then)}</span>
   </div>`;
 }
@@ -139,6 +141,55 @@ export function scopeScene(stage: HTMLElement): SceneHandle {
         root.innerHTML = html;
         last = html;
       }
+    },
+    destroy() {
+      root.remove();
+    },
+  };
+}
+
+type MatchScene = Extract<Scene, { type: 'match' }>;
+
+/** Trạng thái từng arm: đang chờ, không khớp, khớp, hay bị bỏ qua vì đã có arm khớp phía trên */
+function armState(sc: MatchScene, i: number): string {
+  const done = sc.matched !== undefined && sc.matched < sc.checked;
+  if (i < sc.checked) return i === sc.matched ? 'is-match' : 'is-miss';
+  return done ? 'is-skip' : 'is-wait';
+}
+
+const ARM_MARK: Record<string, string> = { 'is-match': '✓ khớp', 'is-miss': '✗ không khớp', 'is-skip': 'bỏ qua', 'is-wait': '' };
+
+export function matchScene(stage: HTMLElement): SceneHandle {
+  const root = document.createElement('div');
+  root.className = 'mt';
+  stage.append(root);
+  let built = '';
+  return {
+    update(scene: Scene) {
+      if (scene.type !== 'match') return;
+      // Khung dựng lại khi đổi ví dụ; giữa các bước của cùng ví dụ chỉ đổi class để có chuyển động
+      const key = JSON.stringify([scene.given, scene.expr, scene.value, scene.arms]);
+      if (key !== built) {
+        built = key;
+        root.innerHTML = `
+          ${scene.given ? `<div class="mt__given">${esc(scene.given)}</div>` : ''}
+          <div class="mt__head"><code class="mt__kw">match</code> <code>${esc(scene.expr)}</code> <span class="mt__eq">=</span> <code class="mt__value">${esc(scene.value)}</code></div>
+          <ol class="mt__arms">${scene.arms
+            .map(
+              (a, i) =>
+                `<li class="mt__arm" data-arm="${i}"><code class="mt__pat">${esc(a.pattern)}</code><span class="mt__fat">=&gt;</span><code class="mt__code">${esc(a.code)}</code><span class="mt__mark"></span></li>`,
+            )
+            .join('')}</ol>
+          <div class="mt__out" data-out></div>`;
+      }
+      root.querySelectorAll<HTMLElement>('[data-arm]').forEach((li, i) => {
+        const st = armState(scene, i);
+        li.className = `mt__arm ${st}${i === scene.checked - 1 ? ' is-current' : ''}`;
+        li.querySelector('.mt__mark')!.textContent = ARM_MARK[st];
+      });
+      const out = root.querySelector<HTMLElement>('[data-out]')!;
+      const html = scene.shows ? `<span>Kết quả</span><code>${esc(scene.shows)}</code>` : '';
+      if (out.innerHTML !== html) out.innerHTML = html;
     },
     destroy() {
       root.remove();
