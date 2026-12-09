@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0061]: this function takes 2 arguments but 1 argument was supplied\n --> src/main.rs:2:16\n  |\n2 |     let area = rectangle_area(5);\n  |                ^^^^^^^^^^^^^^--- argument #2 of type `u32` is missing\n  |\nnote: function defined here\n --> src/main.rs:6:4\n  |\n6 | fn rectangle_area(width: u32, height: u32) -> u32 {\n  |    ^^^^^^^^^^^^^^             -----------\nhelp: provide the argument\n  |\n2 |     let area = rectangle_area(5, /* u32 */);\n  |                                +++++++++++\n\nFor more information about this error, try `rustc --explain E0061`.\nerror: could not compile `playground` (bin \"playground\") due to 1 previous error\n",
+  "exitDetail": "Exited with status 101"
+}

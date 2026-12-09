@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "stdout": "Một hàm khác.\n",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nwarning: function `anotherFunction` should have a snake case name\n --> src/main.rs:5:4\n  |\n5 | fn anotherFunction() {\n  |    ^^^^^^^^^^^^^^^ help: convert the identifier to snake case: `another_function`\n  |\n  = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default\n\nwarning: `playground` (bin \"playground\") generated 1 warning\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.51s\n     Running `target/debug/playground`\n",
+  "exitDetail": "Exited with status 0"
+}

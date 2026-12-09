@@ -3203,6 +3203,216 @@ a.rail__lesson:hover {
   }
 }
 
+/* Cảnh calls: ngăn xếp lời gọi hàm */
+.cl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 920px);
+  margin-block: auto;
+}
+.cl .io__term {
+  grid-area: auto;
+  align-self: center;
+}
+.cl .io__body {
+  min-height: 120px;
+}
+.cl__stack {
+  display: grid;
+  gap: 8px;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+.cl__frames {
+  display: grid;
+  gap: 8px;
+}
+.cl__frame {
+  display: grid;
+  gap: 6px;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-2);
+  animation: step-in 0.3s ease;
+  transition: opacity 0.35s, border-color 0.35s;
+}
+.cl__frame.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.cl__frame.is-done {
+  border-style: dashed;
+  opacity: 0.55;
+}
+.cl__fn {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.cl__fn code {
+  font: 800 0.78rem/1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.cl__fn em {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 700;
+}
+.cl__vars {
+  display: grid;
+  gap: 6px;
+}
+.cl__vars .io__var {
+  background: var(--panel);
+}
+.cl__vars .io__empty {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.74rem;
+  font-style: italic;
+}
+.cl__flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  animation: step-in 0.35s ease;
+}
+.cl__flow span {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.cl__flow code {
+  padding: 0.15rem 0.55rem;
+  border-radius: 99px;
+  font: 700 0.76rem var(--font-mono);
+}
+.cl__flow small {
+  color: var(--muted);
+  font-weight: 700;
+}
+.cl__flow--call span {
+  color: var(--accent);
+}
+.cl__flow--call code {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.cl__flow--return span {
+  color: var(--ok);
+}
+.cl__flow--return code {
+  background: var(--ok);
+  color: var(--panel);
+}
+
+/* Cảnh expr: statement và expression */
+.ex {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 640px);
+  margin-block: auto;
+}
+.ex__src {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  font: 0.88rem/1.6 var(--font-mono);
+  overflow-x: auto;
+}
+.ex__marks {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ex__mark {
+  display: grid;
+  grid-template-columns: 6.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  animation: step-in 0.35s both;
+  animation-delay: calc(var(--k) * 90ms);
+}
+.ex__kind {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ex__mark--stmt {
+  border-left: 4px solid var(--info);
+}
+.ex__mark--stmt .ex__kind {
+  color: var(--info);
+}
+.ex__mark--expr {
+  border-left: 4px solid var(--ok);
+}
+.ex__mark--expr .ex__kind {
+  color: var(--ok);
+}
+.ex__code {
+  font: 700 0.84rem var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.ex__value {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+.ex__value i {
+  color: var(--ok);
+  font-style: normal;
+}
+.ex__value code {
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font: 800 0.84rem var(--font-mono);
+}
+.ex__value--none {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-style: italic;
+}
+.ex__note {
+  grid-column: 2 / -1;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+@container (max-width: 640px) {
+  .cl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ex__mark {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ex__kind {
+    grid-column: 1 / -1;
+  }
+  .ex__note {
+    grid-column: 1 / -1;
+  }
+}
+
 @container (max-width: 640px) {
   .mt__arms {
     padding-left: 0;

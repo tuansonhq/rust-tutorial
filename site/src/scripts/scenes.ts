@@ -4,6 +4,7 @@ import type { ErrorPart, PipelineLink, PipelineNode, Scene } from '@/lessons/typ
 import { cargoScene } from './cargo-scene';
 import { challengeScene, type ChallengeContext } from './challenge-scene';
 import { boxesScene } from './compound-scene';
+import { callsScene, exprScene } from './func-scene';
 import { errorLinesHtml, esc } from './error-view';
 import { ioScene, matchScene, scopeScene } from './io-scene';
 import { bitsScene, intsScene } from './num-scene';
@@ -50,7 +51,11 @@ export function createScene(stage: HTMLElement, scene: Scene, snippets: Snippets
                         ? bitsScene(stage)
                         : scene.type === 'boxes'
                           ? boxesScene(stage, snippets)
-                          : challengeScene(stage, snippets, ctx);
+                          : scene.type === 'calls'
+                            ? callsScene(stage, snippets)
+                            : scene.type === 'expr'
+                              ? exprScene(stage)
+                              : challengeScene(stage, snippets, ctx);
   stage.dataset.scene = scene.type;
   requestAnimationFrame(() => handle.update(scene, true));
   return handle;

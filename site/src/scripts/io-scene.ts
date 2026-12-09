@@ -14,7 +14,7 @@ function valueHtml(v: string): string {
   return esc(v).replace(/\\[nrt]/g, '<b class="io__esc">$&</b>');
 }
 
-function varHtml(v: IoVar): string {
+export function varHtml(v: IoVar): string {
   const head = `<span class="io__kw">${v.kind ?? 'let'}</span> ${v.mut ? '<span class="io__kw">mut</span> ' : ''}<b>${esc(v.name)}</b>${v.type ? `<span class="io__type">: ${esc(v.type)}</span>` : ''}`;
   const val =
     v.value === null

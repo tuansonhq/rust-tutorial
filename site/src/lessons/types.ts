@@ -185,6 +185,25 @@ export type Scene =
       outcome?: { kind: 'ok' | 'bad' | 'warn'; text: string };
     }
   | {
+      /** Ngăn xếp lời gọi hàm: mỗi hàm đang chạy là một khung với biến riêng; terminal bên trái */
+      type: 'calls';
+      /** Khung đầu mảng là main (nằm dưới cùng), khung cuối là hàm đang chạy */
+      frames: CallFrame[];
+      /** Mũi tên giữa hai khung trên cùng: gọi (argument vào khung mới) hoặc trả về (giá trị về khung gọi) */
+      flow?: { kind: 'call' | 'return'; label: string };
+      /** Snippet có stdout hiện trong terminal */
+      output?: string;
+      /** Chỉ hiện tới dòng thứ mấy của stdout. Mặc định: hết. */
+      upto?: number;
+    }
+  | {
+      /** Statement hay expression: tách từng phần của đoạn code, expression hiện giá trị nó cho ra */
+      type: 'expr';
+      /** Đoạn code minh hoạ (một vài dòng) */
+      code: string;
+      marks: ExprMark[];
+    }
+  | {
       /** Một câu trắc nghiệm (sinh từ LessonDef.quiz, không viết tay trong steps) */
       type: 'quiz';
       /** Khoá duy nhất trong bài, vd "q2" */
@@ -194,6 +213,26 @@ export type Scene =
       question: string;
       options: QuizOption[];
     };
+
+/** Một khung trong ngăn xếp lời gọi của cảnh "calls" */
+export interface CallFrame {
+  /** Hàm đang chạy, vd "plus_one(x: i32) -> i32" */
+  fn: string;
+  vars?: IoVar[];
+  /** Hàm đã chạy xong: khung mờ đi, sắp biến mất */
+  done?: true;
+}
+
+/** Một phần của đoạn code trong cảnh "expr" */
+export interface ExprMark {
+  /** Phần code, vd "let y = 6;", "x + 1" */
+  text: string;
+  kind: 'stmt' | 'expr';
+  /** Giá trị expression cho ra, vd "11", "()" */
+  value?: string;
+  /** Ghi chú ngắn. Hỗ trợ `code`. */
+  note?: string;
+}
 
 /** Một ô của tuple/array trong cảnh "boxes" */
 export interface BoxItem {
