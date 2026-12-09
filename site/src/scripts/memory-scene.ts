@@ -51,22 +51,66 @@ function frameHtml(f: MemFrame, top: boolean): string {
   return `<div class="${cls.join(' ')}"><div class="mm__fn"><code>${esc(f.fn)}</code>${f.done ? '<em>xong</em>' : ''}</div>${vars}</div>`;
 }
 
-function blockHtml(b: MemBlock): string {
+/** Dải ô mà một slice phủ lên: biến trỏ vào khối, có len mà không có cap (ptr, len) */
+interface SliceRange {
+  name: string;
+  from: number;
+  to: number;
+  faded: boolean;
+}
+
+function sliceRanges(sc: MemoryScene): Map<string, SliceRange[]> {
+  const out = new Map<string, SliceRange[]>();
+  for (const f of sc.stack) {
+    for (const v of f.vars) {
+      const p = v.ptr;
+      if (!p || p.len === undefined || p.cap !== undefined || !p.len || v.state === 'moved') continue;
+      const from = p.offset ?? 0;
+      const list = out.get(p.to) ?? [];
+      list.push({ name: v.name, from, to: from + p.len, faded: v.state === 'gone' || Boolean(f.done) });
+      out.set(p.to, list);
+    }
+  }
+  return out;
+}
+
+function blockHtml(b: MemBlock, ranges: SliceRange[] = []): string {
   const chars = [...b.text];
   const n = Math.max(chars.length, b.cap ?? 0);
+  // Có slice trỏ vào: ô xếp theo lưới để dải phủ của mỗi slice (các hàng bên dưới) canh thẳng với ô.
+  // Slice chồng lên nhau thì xuống hàng khác.
+  const rows: SliceRange[][] = [];
+  for (const r of ranges) {
+    const row = rows.find((rs) => rs.every((o) => r.to <= o.from || r.from >= o.to));
+    if (row) row.push(r);
+    else rows.push([r]);
+  }
+  const covered = (i: number) => ranges.some((r) => !r.faded && r.from <= i && i < r.to);
   const cells = Array.from({ length: n }, (_, i) => {
     const c = chars[i];
-    return `<span class="mm__cell${c === undefined ? ' is-spare' : ''}" data-i="${i}"><small>${i}</small>${c === undefined ? '' : esc(c)}</span>`;
+    const cls = `mm__cell${c === undefined ? ' is-spare' : ''}${covered(i) ? ' is-sliced' : ''}`;
+    const pos = ranges.length ? ` style="grid-column:${i + 1};grid-row:1"` : '';
+    return `<span class="${cls}" data-i="${i}"${pos}><small>${i}</small>${c === undefined ? '' : esc(c)}</span>`;
   }).join('');
+  const bars = rows
+    .flatMap((rs, k) =>
+      rs.map(
+        (r) =>
+          `<span class="mm__range${r.faded ? ' is-faded' : ''}" style="grid-column:${r.from + 1}/${r.to + 1};grid-row:${k + 2}"><b>${esc(r.name)}</b></span>`,
+      ),
+    )
+    .join('');
   const tag = b.state === 'freed' ? '<em class="mm__tag">đã giải phóng</em>' : b.state === 'new' ? '<em class="mm__tag mm__tag--new">vừa cấp phát</em>' : '';
-  return `<div class="mm__block${b.state ? ` is-${b.state}` : ''}" data-block="${esc(b.id)}"><div class="mm__cells">${cells}</div>${tag}</div>`;
+  return `<div class="mm__block${b.state ? ` is-${b.state}` : ''}" data-block="${esc(b.id)}"><div class="mm__cells${ranges.length ? ' has-ranges' : ''}">${cells}${bars}</div>${tag}</div>`;
 }
 
 function sceneHtml(sc: MemoryScene): string {
   const frames = sc.stack.map((f, i) => frameHtml(f, i === sc.stack.length - 1)).reverse().join('');
-  const heap = sc.heap?.length ? sc.heap.map(blockHtml).join('') : '<p class="io__empty">trống</p>';
+  const ranges = sliceRanges(sc);
+  const block = (b: MemBlock) => blockHtml(b, ranges.get(b.id));
+  const heap = sc.heap?.length ? sc.heap.map(block).join('') : '<p class="io__empty">trống</p>';
   const binary = sc.binary?.length
-    ? `<div class="mm__region mm__region--bin"><div class="io__head">File chạy <span>chỉ đọc</span></div>${sc.binary.map(blockHtml).join('')}</div>`
+    ? `<div class="mm__region mm__region--bin"><div class="io__head">File chạy <span>chỉ đọc</span></div>${sc.binary.map(block).join('')}</div>`
     : '';
   return `
     ${sc.event ? `<div class="mm__event">${esc(sc.event)}</div>` : ''}
@@ -128,12 +172,19 @@ export function memoryScene(stage: HTMLElement, snippets: Record<string, Snippet
         let d: string;
         if (cell) {
           const b = cell.getBoundingClientRect();
-          if (p.offset === 0 && b.left - base.left > x1 + 20) {
+          const right = b.left - base.left > x1 + 20;
+          if (p.offset === 0 && right) {
             // Ô đầu tiên nằm bên phải: cắm vào mép trái của ô, như hình trong sách
             const x2 = b.left - base.left - 2;
             const y2 = b.top + b.height / 2 - base.top;
             const dx = Math.max(30, (x2 - x1) / 2);
             d = `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
+          } else if (right) {
+            // Slice trỏ vào giữa khối, heap bên phải: cắm vào đáy ô từ phía dưới,
+            // để đường không cắt ngang các ô đứng trước nó
+            const x2 = b.left + b.width / 2 - base.left;
+            const y2 = b.bottom - base.top + 2;
+            d = `M${x1},${y1} C${x1 + 60},${y1} ${x2},${Math.max(y2 + 60, y1 + 30)} ${x2},${y2}`;
           } else {
             // Ô ở giữa khối (slice) hoặc heap nằm phía dưới (màn hình hẹp): cắm vào ô từ phía trên.
             // Heap ở dưới thì vòng ra ngoài mép phải vùng stack trước, để không cắt qua ô len/cap.

@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "stdout": "",
+  "stderr": "   Compiling playground v0.0.1 (/playground)\nerror[E0277]: the size for values of type `str` cannot be known at compilation time\n --> src/main.rs:3:9\n  |\n3 |     let hello = s[0..5];\n  |         ^^^^^ doesn't have a size known at compile-time\n  |\n  = help: the trait `Sized` is not implemented for `str`\n  = note: all local variables must have a statically known size\nhelp: consider borrowing here\n  |\n3 |     let hello = &s[0..5];\n  |                 +\n\nerror[E0277]: the size for values of type `str` cannot be known at compilation time\n --> src/main.rs:4:15\n  |\n4 |     println!(\"{hello}\");\n  |               ^^^^^^^ doesn't have a size known at compile-time\n  |\n  = help: the trait `Sized` is not implemented for `str`\n\nFor more information about this error, try `rustc --explain E0277`.\nerror: could not compile `playground` (bin \"playground\") due to 2 previous errors\n",
+  "exitDetail": "Exited with status 101"
+}

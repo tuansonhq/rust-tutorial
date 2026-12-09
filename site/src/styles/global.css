@@ -3935,6 +3935,28 @@ a.rail__lesson:hover {
 .mm__cell.is-spare {
   background: var(--panel-2);
 }
+/* Slice trỏ vào khối: ô theo lưới, mỗi slice là một thanh dưới các ô nó phủ */
+.mm__cells.has-ranges {
+  display: grid;
+  justify-content: start;
+  row-gap: 3px;
+}
+.mm__cell.is-sliced {
+  background: var(--info-soft);
+}
+.mm__range {
+  margin: 2px 3px 0;
+  border-top: 3px solid var(--info);
+  color: var(--info);
+  font: 700 0.7rem/1.4 var(--font-mono);
+  text-align: center;
+  white-space: nowrap;
+  animation: type-in 0.35s both;
+}
+.mm__range.is-faded {
+  border-top-style: dashed;
+  opacity: 0.5;
+}
 .mm__wires {
   position: absolute;
   inset: 0;
