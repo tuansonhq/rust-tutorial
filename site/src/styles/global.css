@@ -1985,8 +1985,17 @@ a.rail__lesson:hover {
   padding: 18px 20px;
   border-left: 1px solid var(--line);
   background: var(--bg);
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   animation: slide-in 0.25s ease;
+}
+/* Panel tự cuộn dọc: con không được co lại (nếu co, .ch__box có overflow:hidden
+   sẽ cắt mất trình soạn thảo khi kết quả lỗi dài), và không được rộng quá panel. */
+.sandbox__panel > * {
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
 }
 @keyframes fade-in {
   from { opacity: 0; }
@@ -2011,6 +2020,11 @@ a.rail__lesson:hover {
 }
 .sandbox .ed {
   max-height: 45vh;
+}
+@media (max-width: 600px) {
+  .sandbox .ch__keys {
+    display: none;
+  }
 }
 .sandbox__status {
   margin-left: auto;
